@@ -689,17 +689,19 @@ async fn follow_live_session_inner(
                     candidates.learned_counts().0,
                     candidates.learned_counts().1
                 );
+                redial_recent_producers(&mut candidates);
             }
             FollowEnd::PoolStale { stalled, lost } => {
                 peer_count.store(0, Ordering::Relaxed);
                 for &addr in &stalled {
-                    candidates.failed(addr, Instant::now());
+                    candidates.pool_lost(addr, Instant::now());
                 }
                 crate::alog!(
                     "[ace] rebuilding upstream pool: reason=PoolStale lost={lost} learned_source={} learned_pex={}",
                     candidates.learned_counts().0,
                     candidates.learned_counts().1
                 );
+                redial_recent_producers(&mut candidates);
                 let output = continuity.as_ref().map_or(0, |c| c.emitted);
                 // The only known peer can keep reconnecting with a valid window
                 // while withholding the next piece. Let discovery wake its cooldown
@@ -721,6 +723,15 @@ async fn follow_live_session_inner(
                 }
             }
         }
+    }
+}
+
+/// Once per outage, put the peers that produced output moments ago first in
+/// the rebuild round (see [`SessionCandidates::prefer_recent_producers`]).
+fn redial_recent_producers(candidates: &mut SessionCandidates) {
+    let preferred = candidates.prefer_recent_producers(Instant::now());
+    if preferred > 0 {
+        crate::alog!("[ace] redialing {preferred} recent producer(s) first");
     }
 }
 

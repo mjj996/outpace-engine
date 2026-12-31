@@ -395,8 +395,10 @@ pub(super) async fn connect_pool_with_cancel(
                 .into_iter()
                 .filter(|addr| dialable.contains(addr))
                 .collect();
+            let wave_now = Instant::now();
             wave.sort_by_key(|addr| {
                 (
+                    !candidates.preferred(*addr, wave_now),
                     match candidates.kind(*addr) {
                         CandidateKind::Source => 0u8,
                         CandidateKind::Pex => 1,

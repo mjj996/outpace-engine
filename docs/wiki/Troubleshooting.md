@@ -167,6 +167,12 @@ Check the stream's `/status` while it stalls:
   resume point. Outpace briefly reads peer and source referrals from that connection, then closes
   it. When no current peer is available, Outpace tries eligible referrals before waiting on
   rediscovery.
+- `redialing N recent producer(s) first` marks a rebuild after at least two upstreams that
+  were delivering media in the last 30 seconds stalled or dropped within two seconds of the rebuild.
+  That usually means
+  their own source paused, and the same peers often serve the live edge again within a second,
+  so Outpace dials them before untested referrals instead of waiting out their retry cooldown.
+  It happens once per outage: a peer must deliver media again to be preferred next time.
 - `sole-upstream rediscovery` marks a stall after a public stream has delivered media. The only
   upstream went stale, any earlier discovery pass had finished, and the same peer is the only
   known candidate. Outpace starts one discovery pass during that peer's retry cooldown so a
@@ -234,6 +240,7 @@ Matching log lines:
 [ace] upstream pool stale ...
 [ace] ...: lagging upstream window max=... (next needed ..., corroborated head ...); replaced after unchoked probe with window max=...
 [ace] rebuilding upstream pool: reason=PoolStale ...
+[ace] redialing ... recent producer(s) first
 [ace] sole-upstream rediscovery: target=... dht_budget=...
 [ace] underfilled-pool discovery: active=... cap=... target=... dht_budget=...
 [ace] next needed piece evicted from all upstream windows; skipping ahead to ...

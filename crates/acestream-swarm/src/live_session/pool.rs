@@ -570,8 +570,7 @@ pub(super) async fn follow_peer_pool_with_discovery(
                 peers.insert(peer_id, runtime);
             }
             Err(addr) => {
-                candidates.explored(addr);
-                record_pool_losses(candidates, &mut loss_count, [addr]);
+                record_activation_failure(candidates, &mut loss_count, addr, Instant::now());
             }
         }
     }

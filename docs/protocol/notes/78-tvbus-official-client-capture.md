@@ -1,0 +1,42 @@
+# Note 78 (draft): Official client behaviour from a redroid capture
+
+Status: draft from one 180-second capture, 2026-12-31. Capture kept private; no addresses, channel identifiers or peer IPs in this note. Only protocol behaviour is described.
+
+## Setup
+
+- Oracle: redroid (Android 11, x86_64) on a dedicated host, official libtvcore v651 in a minimal wrapper using the official demo package name.
+- Host notes: the cloud kernel had no binder module; a generic kernel was required. Binder device nodes also needed permissive mode before servicemanager would start.
+- The official client played the public channel for the full capture: buffer at 100 throughout, download roughly 200-330 KB/s, upload total 0 for the whole window.
+
+## Transport mix
+
+- UDP dominates: about 82k unique UDP packets after de-duplication versus roughly half as many TCP packets in the raw capture (interface duplication affects the TCP count; the UDP figure is de-duplicated).
+- UDP payload sizes cluster tightly: data packets at 1330/1320 bytes; small control packets at 28 (most common), 52, 48, 82, 68, 56, 76 and 20 bytes.
+
+## Peer behaviour
+
+- 97 distinct UDP peers in 180 seconds.
+- One dominant peer supplied most media: a single flow lasting the full 180 s, about 68 MB inbound. A few further large flows lasted 13-150 s.
+- Many peers never replied: the official client sends UDP probes/requests to a large set of viewers and most do not answer. This matches the expectation that ordinary viewers mostly do not accept direct UDP; the client still tries broadly.
+- Flow durations cluster at repeatable values (many at 9.3 s, several at 12, 17 and 18 s), suggesting fixed probe/retry budgets rather than random timeouts. One flow lasted 31.3 s; a single sample does not confirm the roughly-31-second close seen on a role 40 cache node over TCP, and no flow showed a hard universal 31 s cutoff.
+- Upload was zero throughout: in this window the official client did not seed.
+
+## Packet headers (first bytes only)
+
+- Outbound small packets commonly start `000a0107`, `000a0207`, `000a0307`, `000a0407` (channel/sequence-like progression in byte 3), plus `000001a4` and `ffff01..` forms. A recurring `c9f7` field appears in handshake-like packets.
+- Inbound data packets commonly contain a `52000002 .... 21f7c9` pattern near the header.
+- These are consistent with a modified ENet framing rather than plain standard ENet; exact field semantics still need correlation with the UDP transport notes in note 77.
+
+## Open items
+
+- peer_status frequency/content: small outbound packets are frequent (7299 in 180 s across all peers) but per-peer periodicity still needs isolating from probe traffic.
+- Whether any inbound UDP came from ordinary viewers versus cache/relay nodes cannot be decided from this capture alone without role information from the broker reply.
+- Longer captures (10+ minutes) and a second run for repeatability.
+
+## Second capture (600 s)
+
+- Repeatability confirmed: 390,110 packets captured, zero kernel drops, buffer at 100 throughout, download roughly 180-300 KB/s.
+- 99 distinct UDP peers (versus 97 in the 180 s run); about 320k unique UDP packets after de-duplication.
+- Unlike the short run, upload became non-zero over the longer window: upload_rate frequently 70-230 KB/s in bursts, upload_total reaching about 10 (units as reported by the library) by the end. The official client does seed, after a warm-up period.
+- Per-peer small outbound packets: the busiest peers received 1,000-2,300 small packets over 600 s, dominated by 28-byte packets, with 82/56/92-byte classes also common. Median inter-packet gaps per peer were 0.16-0.44 s with no single clean period; the traffic looks like request/ack pacing tied to media flow rather than a fixed-interval peer_status timer at this granularity. Isolating a pure peer_status message type still needs message-type decoding against note 77.
+- Header patterns repeat: per-peer constant prefixes such as `000e01..`, `001101..` dominate small outbound packets to a given peer, consistent with a per-connection identifier in the first bytes.

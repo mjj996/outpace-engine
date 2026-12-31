@@ -1,6 +1,6 @@
 # Note 78 (draft): Official client behaviour from a redroid capture
 
-Status: draft from one 180-second capture, 2026-12-31. Capture kept private; no addresses, channel identifiers or peer IPs in this note. Only protocol behaviour is described.
+Status: draft from two captures on 2026-12-31, a 180-second run and a separate 600-second run described in the second-capture section. Captures kept private; no addresses, channel identifiers or peer IPs in this note. Only protocol behaviour is described.
 
 ## Setup
 
@@ -29,14 +29,14 @@ Status: draft from one 180-second capture, 2026-12-31. Capture kept private; no 
 
 ## Open items
 
-- peer_status frequency/content: small outbound packets are frequent (7299 in 180 s across all peers) but per-peer periodicity still needs isolating from probe traffic.
+- Broker `peer_status` is a broker verb sent every 60 seconds and on address or link-type changes (see note 77); the per-peer UDP packet gaps measured here neither establish its cadence nor isolate that message type.
 - Whether any inbound UDP came from ordinary viewers versus cache/relay nodes cannot be decided from this capture alone without role information from the broker reply.
-- Longer captures (10+ minutes) and a second run for repeatability.
+- Longer than 10 minutes stability and dropped-block recovery behaviour remain open; the 600-second second capture and repeatability confirmation are complete.
 
 ## Second capture (600 s)
 
 - Repeatability confirmed: 390,110 packets captured, zero kernel drops, buffer at 100 throughout, download roughly 180-300 KB/s.
 - 99 distinct UDP peers (versus 97 in the 180 s run); about 320k unique UDP packets after de-duplication.
 - Unlike the short run, upload became non-zero over the longer window: upload_rate frequently 70-230 KB/s in bursts, upload_total reaching about 10 (units as reported by the library) by the end. The official client does seed, after a warm-up period.
-- Per-peer small outbound packets: the busiest peers received 1,000-2,300 small packets over 600 s, dominated by 28-byte packets, with 82/56/92-byte classes also common. Median inter-packet gaps per peer were 0.16-0.44 s with no single clean period; the traffic looks like request/ack pacing tied to media flow rather than a fixed-interval peer_status timer at this granularity. Isolating a pure peer_status message type still needs message-type decoding against note 77.
+- Per-peer small outbound packets: the busiest peers received 1,000-2,300 small packets over 600 s, dominated by 28-byte packets, with 82/56/92-byte classes also common. Median inter-packet gaps per peer were 0.16-0.44 s with no single clean period; this UDP pacing is separate from broker `peer_status` (every 60 seconds and on address or link-type changes, note 77) and does not isolate that message type. Isolating a pure peer_status message type still needs message-type decoding against note 77.
 - Header patterns repeat: per-peer constant prefixes such as `000e01..`, `001101..` dominate small outbound packets to a given peer, consistent with a per-connection identifier in the first bytes.

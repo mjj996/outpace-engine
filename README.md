@@ -31,6 +31,7 @@
 
 The project lives in the [Outpace organization](https://github.com/outpace-stream):
 [engine](https://github.com/outpace-stream/outpace-engine),
+[web dashboard](https://github.com/outpace-stream/outpace-dash),
 [Android companion app](https://github.com/outpace-stream/outpace-android),
 [Homebrew tap](https://github.com/outpace-stream/homebrew-outpace), and
 [Scoop bucket](https://github.com/outpace-stream/scoop-outpace). Arch users can install
@@ -47,7 +48,8 @@ Dispatcharr, or an app built for the official AceStream engine.
 It runs as a self-hosted server (`outpace serve`) or as a one-shot command (`outpace play`), on
 Linux, macOS, Windows or in Docker. Ace Stream is the main peer-to-peer network it supports.
 The engine is built around pluggable provider networks, and experimental
-[TVBus](docs/wiki/TVBus.md) support is off by default.
+[TVBus](https://github.com/outpace-stream/outpace-engine/wiki/TVBus) support (from v1.8.0) is off by
+default.
 
 Outpace is an independent project. It isn't affiliated with or endorsed by Ace Stream, and it
 uses Ace Stream names only to describe protocol compatibility.
@@ -88,13 +90,16 @@ content streamed, broadcast, or shared using Outpace.
   macOS Intel and Apple silicon, Windows x64 and ARM64, FreeBSD and Android, plus a container
   image for amd64, arm64 and arm/v7. On phones and TV boxes, the
   [Android app](https://github.com/outpace-stream/outpace-android) runs the engine for you.
+- **A web dashboard, if you want one.** The separate
+  [Outpace Dashboard](https://github.com/outpace-stream/outpace-dash) container shows streams, peers
+  and traffic, plays in the browser, and manages one or more engines. See
+  [Dashboard](https://github.com/outpace-stream/outpace-engine/wiki/Dashboard).
 
 What it isn't:
 
 - It doesn't play premium or encrypted content.
-- It has no accounts or EPG. The engine is headless; a separate
-  [web dashboard](https://github.com/outpace-stream/outpace-engine/wiki/Dashboard) is under
-  construction.
+- It has no accounts or EPG. The engine itself is headless; the web dashboard and the Android
+  app are separate projects.
 - Stream-name search is a separate, default-off external services adapter. No
   operator API key is needed; see
   [search setup and limits](https://github.com/outpace-stream/outpace-engine/wiki/Stream-Search).
@@ -111,9 +116,9 @@ Download the archive for your platform from the
 Linux x86_64:
 
 ```bash
-curl -LO https://github.com/outpace-stream/outpace-engine/releases/download/v1.7.0/outpace-1.7.0-x86_64-unknown-linux-musl.tar.gz
-tar -xzf outpace-1.7.0-x86_64-unknown-linux-musl.tar.gz
-sudo install -m 0755 outpace-1.7.0-x86_64-unknown-linux-musl/outpace /usr/local/bin/outpace
+curl -LO https://github.com/outpace-stream/outpace-engine/releases/download/v1.8.0/outpace-1.8.0-x86_64-unknown-linux-musl.tar.gz
+tar -xzf outpace-1.8.0-x86_64-unknown-linux-musl.tar.gz
+sudo install -m 0755 outpace-1.8.0-x86_64-unknown-linux-musl/outpace /usr/local/bin/outpace
 ```
 
 On Windows, unzip the archive and use `outpace.exe`. The
@@ -150,7 +155,7 @@ A cold start takes 20–60 seconds while Outpace finds peers and buffers.
 
 ```bash
 docker run -d --name outpace -p 127.0.0.1:6878:6878 -p 8621:8621/tcp \
-  -v outpace-data:/var/lib/outpace ghcr.io/outpace-stream/outpace-engine:1.7.0
+  -v outpace-data:/var/lib/outpace ghcr.io/outpace-stream/outpace-engine:1.8.0
 ```
 
 For a production setup, use the repository's [`compose.yml`](compose.yml) and

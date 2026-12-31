@@ -1,6 +1,6 @@
 # TVBus
 
-(edge) Outpace can play public [TVBus](https://github.com/outpace-stream/outpace-engine/issues/877)
+From v1.8.0, Outpace can play public [TVBus](https://github.com/outpace-stream/outpace-engine/issues/877)
 channels, a second peer-to-peer network next to Ace Stream. Support is **experimental and off by
 default**.
 

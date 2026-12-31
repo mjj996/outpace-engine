@@ -19,7 +19,8 @@ App versions are independent of engine versions.
 - **Uses an engine elsewhere.** Add a remote engine (a home server, NAS or TV box) by address,
   and the app plays, searches and shows what is playing there.
 - **Plays from anywhere.** `acestream://` links, the share menu, a paste box, apps that call a
-  local `/ace/getstream`, [stream search](Stream-Search), recently played and now playing.
+  local `/ace/getstream`, [stream search](Stream-Search), recently played and now playing. From app v1.3.0,
+  `tvbus://` links work too, with an engine that has [TVBus](TVBus) turned on.
 - **Casts to TVs.** With engine v1.2.0 or newer, **Play on TV** sends a stream to a DLNA/UPnP
   renderer through the engine's [casting](Casting).
 - **Exposes the engine settings that matter on a phone:** startup buffer and HLS presets,
@@ -29,7 +30,7 @@ App versions are independent of engine versions.
 - **Works with a remote.** Every screen is usable with a D-pad, and the layout switches to a
   side rail on TVs, tablets and landscape phones.
 - **Updates itself** from the releases page, after you confirm, and manages up to three engine
-  versions side by side.
+  versions side by side. From app v1.3.0, an engine release can also be imported from files.
 
 ## Requirements
 

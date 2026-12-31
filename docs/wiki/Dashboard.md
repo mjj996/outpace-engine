@@ -1,38 +1,41 @@
 # Dashboard
 
-> **Upcoming: under construction.** The web dashboard is being built and has no release yet.
-> This page describes the design as planned, so details such as setting names may still change
-> before the first release. Progress is tracked in
-> [#696](https://github.com/outpace-stream/outpace-engine/issues/696).
-
-**outpace-dash** will be a phone-first web dashboard for one or more Outpace engines. It is
-developed in its own repository, `outpace-stream/outpace-dash`, and ships as its own container
-image, `ghcr.io/outpace-stream/outpace-dash`. It is not built into the `outpace` binary: the
+**Outpace Dashboard** (outpace-dash) is a phone-first web dashboard for one or more Outpace engines.
+It is developed in its own repository,
+[outpace-stream/outpace-dash](https://github.com/outpace-stream/outpace-dash), and ships as its own
+container image, `ghcr.io/outpace-stream/outpace-dash`. It is not built into the `outpace` binary: the
 engine stays headless, and the dashboard talks to it over the engine's native HTTP API, like
 the [Android app](Android-App) does.
 
-## What it will do
+**Status:** early. The first release is v0.1.0. Dashboard versions are independent of engine
+versions; see the [dashboard releases](https://github.com/outpace-stream/outpace-dash/releases).
+Use it with engine v1.6.0 or newer: earlier engines lack the [event feed](Event-Feed) and other
+routes it relies on, so parts of it are missing or updated less often.
+
+> **It has no authentication yet.** Read [Exposure](#exposure) before you open it to a network.
+
+## What it does
 
 - **Monitor.** List every stream on an engine, whoever started it (a player, the CLI,
   Dispatcharr, a cast), with its state, viewers, peers, rates, buffer and live position, plus
-  per-stream detail such as viewers, peers and history charts.
+  charts, pieces and a log for each stream.
 - **Manage.** Stop streams, start and play streams, search, run [broadcasts](Broadcasting),
   [support sources](Support-Sources-and-Operations), [casting](Casting) and
-  [managed HLS origins](Managed-HLS-Origins), and show network and engine information. It uses
-  only the native API; the [compatibility routes](Playing-Streams#acestream-compatible-api) are
-  not used.
-- **Play in the browser** through the engine's [HLS output](HLS-Output). Streams whose codecs
-  the browser can't play (AC3 or MPEG audio, usually HEVC) offer Copy URL, Open in VLC and Cast
-  instead.
-- **Cover several engines.** An "All engines" view merges streams and totals; a switcher scopes
-  the whole dashboard to one engine.
+  [managed HLS origins](Managed-HLS-Origins), and show network and engine information.
+- **Change settings.** The Settings page lists the engine's [properties](Properties) and changes
+  them, on engines that accept [property writes](Properties#changing-properties-over-http).
+- **Play in the browser** through the engine's [HLS output](HLS-Output), with a history of what was
+  played. Streams whose codecs the browser can't play (AC3 or MPEG audio, usually HEVC) offer Copy
+  URL, Open in VLC and Cast instead. [TVBus](TVBus) links work too, with engine v1.8.0 or newer.
+- **Cover several engines.** A switcher selects which engine the dashboard shows.
 
-Engine configuration is shown read-only. It stays in environment variables and config files;
-see [Configuration](Configuration).
+It uses only the native API, not the
+[compatibility routes](Playing-Streams#acestream-compatible-api).
 
 ## How it reaches engines
 
-The browser only ever talks to the dashboard. The dashboard's server forwards API calls, the
+The browser only ever talks to the dashboard, unless you turn on [direct video](#direct-video). The
+dashboard's server forwards API calls, the
 [live event feed](Event-Feed) and browser video to the engines listed in its config file, and only to native
 engine routes. So:
 
@@ -52,9 +55,9 @@ VLC, Kodi, Dispatcharr and casting keep using the engine directly.
 ### Direct video
 
 When an engine is far from the dashboard host, for example on another site, relaying every
-viewer's video through the dashboard costs a round trip and the dashboard host's bandwidth. A
-planned per-engine "direct video" option will let the browser fetch HLS straight from the
-engine's `public_url` instead, while API calls still go through the dashboard.
+viewer's video through the dashboard costs a round trip and the dashboard host's bandwidth. With
+`direct_video = true` on an engine in the [config file](#dashboard-config-file), the browser fetches
+HLS straight from that engine's `public_url` instead, while API calls still go through the dashboard.
 
 For this the engine has to allow the dashboard's origin to read its media routes. List the
 exact address you open the dashboard at:
@@ -74,37 +77,45 @@ OUTPACE_MEDIA_CORS_ORIGINS=https://dash.example.com
 
 ## Running it next to the engine
 
-The planned setup is a second service in the same Compose project as the engine's
-[`compose.yml`](Deployment#docker-compose), added through a `compose.override.yml` next to it.
-Until the dashboard's first release there is no image to pull; this sketch shows the intended
-shape:
+Add it as a second service in the same Compose project as the engine's
+[`compose.yml`](Deployment#docker-compose), through a `compose.override.yml` next to it:
 
 ```yaml
 # compose.override.yml, next to the shipped compose.yml
 services:
   dash:
-    image: ghcr.io/outpace-stream/outpace-dash   # pin a release once one exists
+    image: ghcr.io/outpace-stream/outpace-dash:0.1.0
+    restart: unless-stopped
     environment:
       OUTPACE_DASH_ENGINE: http://outpace:6878
+    volumes:
+      - dash-data:/data            # play history
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
       - outpace
+
+volumes:
+  dash-data:
 ```
 
-`OUTPACE_DASH_ENGINE` is the proposed shortcut for a single engine; it replaces the config file
-below. Publishing `127.0.0.1:8080` keeps the dashboard on the host itself. Who else can reach it
-is your choice of published address; read [Exposure](#exposure) first.
+Then run `docker compose up -d` and open <http://127.0.0.1:8080>. If you don't run an engine yet, the
+dashboard repository has a
+[`compose.yaml`](https://github.com/outpace-stream/outpace-dash/blob/main/compose.yaml) that starts
+both.
+
+`OUTPACE_DASH_ENGINE` is a shortcut for a single engine; it is ignored when the config file below
+exists. Publishing `127.0.0.1:8080` keeps the dashboard on the host itself. Who else can reach it
+is your choice of published address; read [Exposure](#exposure) first. To open it by a public host
+name, for example behind a reverse proxy, list that name in `OUTPACE_DASH_ALLOWED_HOSTS`.
 
 ## Dashboard config file
 
-For several engines, or to set display names, the dashboard reads a config file, proposed as
-`/config/dash.toml`. Engines are listed only here: the dashboard has no screen for adding or
-editing them, so a visitor can never point it at another address.
+For several engines, or to set display names, the dashboard reads `/config/dash.toml`. Engines are
+listed only here: the dashboard has no screen for adding or editing them, so a visitor can never
+point it at another address.
 
 ```toml
-listen = "0.0.0.0:8080"
-
 [[engine]]
 id   = "home"                              # used in dashboard paths: a-z, 0-9 and -
 name = "Home server"
@@ -121,19 +132,23 @@ url  = "http://192.168.1.20:6878"
   names work.
 - `public_url` is the engine address handed to external players. Without it, Copy URL and Open
   in VLC can't give a URL that works outside the dashboard host.
-- The file is planned to reload on change without a restart. An invalid file keeps the last
-  good configuration and is reported in the dashboard and its logs.
+- The file is read again when it changes, without a restart. An invalid file keeps the last good
+  configuration and is reported in the dashboard and its logs.
 
-Mount it into the container, for example `./dash.toml:/config/dash.toml:ro`.
+Mount the **directory** into the container, for example `./config:/config:ro`. A mounted single file
+often doesn't show later edits.
+
+The [dashboard README](https://github.com/outpace-stream/outpace-dash#configuration) has every
+setting.
 
 ## Exposure
 
-The first stage of the dashboard has **no authentication**. Anyone who can reach the dashboard
-can, on every configured engine:
+The dashboard has **no authentication**. Anyone who can reach it can, on every configured engine:
 
 - stop any stream;
 - start streams and broadcasts;
 - cast to TVs;
+- change the engine's settings;
 - see viewers' IP addresses.
 
 They can't add engines or change where the dashboard connects; that is only in the config file.
@@ -141,5 +156,4 @@ They can't add engines or change where the dashboard connects; that is only in t
 So treat the dashboard like the engine's own HTTP API (see
 [Exposing the API safely](Deployment#exposing-the-api-safely)): keep it on loopback or a trusted
 LAN, and put an authenticating reverse proxy in front of it if it must be reachable from
-anywhere else. Never publish it to the internet as is. Authentication is planned as a later
-stage.
+anywhere else. Never publish it to the internet as is.

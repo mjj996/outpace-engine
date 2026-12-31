@@ -61,8 +61,8 @@ content streamed, broadcast, or shared using Outpace.
 - It does **not** play premium, encrypted or protected content. That is a permanent non-goal.
 - It is **not** a full clone of the closed engine. There are no accounts, subscriptions, EPG or
   general channel catalogues. The compatibility API is a documented subset.
-- The engine itself stays headless. A separate web [Dashboard](Dashboard), outpace-dash, is
-  under construction as its own container.
+- The engine itself stays headless. The web [Dashboard](Dashboard), outpace-dash, is a separate
+  container that talks to it.
 - [Stream-name search](Stream-Search) is a separate, default-off external services adapter.
   It needs no operator API key and uses external HTTP services; it does
   not bundle a UI or catalog.
@@ -98,7 +98,7 @@ content streamed, broadcast, or shared using Outpace.
 | Replace an existing AceStream engine | [Migrating from AceStream Engine](Migrating-from-AceStream-Engine) |
 | Keep sources warm and monitor the daemon | [Support Sources and Operations](Support-Sources-and-Operations) |
 | Follow streams and peers live from your own tool | [Event Feed](Event-Feed) |
-| Monitor and manage engines from a browser (upcoming) | [Dashboard](Dashboard) |
+| Monitor and manage engines from a browser | [Dashboard](Dashboard) |
 | Fix a problem or read the logs | [Troubleshooting](Troubleshooting) |
 | Check what version has which feature | [Releases and Versions](Releases-and-Versions) |
 | Run it on an Android phone, tablet or TV box | [Android App](Android-App) |
@@ -107,7 +107,7 @@ content streamed, broadcast, or shared using Outpace.
 
 ## Release availability
 
-This wiki describes the current stable release, **v1.7.0**. Outpace 1.0.0 was the first
+This wiki describes the current stable release, **v1.8.0**. Outpace 1.0.0 was the first
 stable release. Optional SRT ingest requires a feature build. See the
 [Configuration](Configuration) reference for setting availability and
 [Releases and Versions](Releases-and-Versions) for changes in each release.

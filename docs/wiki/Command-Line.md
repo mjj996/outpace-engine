@@ -88,7 +88,7 @@ outpace play --vod acestream://0123456789abcdef0123456789abcdef01234567 > movie.
 | `acestream:?magnet=<encoded magnet>` | A BitTorrent v1 magnet, reduced to its infohash. |
 | `https://host/path.acelive?a=1&b=2` | A transport-file URL given directly. Use this form when the URL has its own `&` query. It can't carry a file index; for one file of a multi-file torrent use `acestream:?url=<encoded URL>&index=<n>`. |
 | `magnet:?xt=urn:btih:<hash>` | A v1 magnet (40 hex or 32 base32 characters). `urn:btmh:` (v2) isn't supported. |
-| `tvbus://<address>` | (edge) A [TVBus](TVBus) channel. Needs `OUTPACE_ENABLE_TVBUS=1`. Live only. |
+| `tvbus://<address>` | (from v1.8.0) A [TVBus](TVBus) channel. Needs `OUTPACE_ENABLE_TVBUS=1`. Live only. |
 | `local:<alias>` | A local descriptor in [private peer mode](Private-Peer-Mode). |
 
 Rules for these inputs:
@@ -239,7 +239,7 @@ outpace config schema --format markdown
 ## `--version` and `--help`
 
 ```bash
-outpace --version      # e.g. "outpace 1.7.0"
+outpace --version      # e.g. "outpace 1.8.0"
 outpace --help
 outpace play --help
 ```
@@ -255,12 +255,12 @@ the image name. `config show` there reports the image's own binds and data direc
 `image`:
 
 ```bash
-docker run --rm ghcr.io/outpace-stream/outpace-engine:1.7.0 --version
-docker run --rm -v outpace-data:/var/lib/outpace ghcr.io/outpace-stream/outpace-engine:1.7.0 \
+docker run --rm ghcr.io/outpace-stream/outpace-engine:1.8.0 --version
+docker run --rm -v outpace-data:/var/lib/outpace ghcr.io/outpace-stream/outpace-engine:1.8.0 \
   play acestream://0123456789abcdef0123456789abcdef01234567 > live.ts
 docker run -d -p 127.0.0.1:6878:6878 -p 127.0.0.1:1935:1935 -p 8621:8621/tcp \
-  -v outpace-data:/var/lib/outpace ghcr.io/outpace-stream/outpace-engine:1.7.0 broadcast my-channel
-docker run --rm -v outpace-data:/var/lib/outpace ghcr.io/outpace-stream/outpace-engine:1.7.0 config show
+  -v outpace-data:/var/lib/outpace ghcr.io/outpace-stream/outpace-engine:1.8.0 broadcast my-channel
+docker run --rm -v outpace-data:/var/lib/outpace ghcr.io/outpace-stream/outpace-engine:1.8.0 config show
 ```
 
 ## Related pages

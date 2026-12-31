@@ -13,9 +13,9 @@
   wiki doesn't describe them: run 1.0.0 or later. Version notes in the wiki only name releases
   newer than 1.0.0.
 
-The latest published release is **v1.7.0**. See the
-[GitHub Release](https://github.com/outpace-stream/outpace-engine/releases/tag/v1.7.0) for downloads,
-the [1.7.0 notes](https://github.com/outpace-stream/outpace-engine/blob/main/docs/releases/1.7.0.md)
+The latest published release is **v1.8.0**. See the
+[GitHub Release](https://github.com/outpace-stream/outpace-engine/releases/tag/v1.8.0) for downloads,
+the [1.8.0 notes](https://github.com/outpace-stream/outpace-engine/blob/main/docs/releases/1.8.0.md)
 for recent changes, and the
 [1.0.0 notes](https://github.com/outpace-stream/outpace-engine/blob/main/docs/releases/1.0.0.md)
 for scope, upgrades and validation limits.
@@ -27,7 +27,7 @@ for scope, upgrades and validation limits.
 - **Curated notes:** for releases that have them, in
   [`docs/releases/`](https://github.com/outpace-stream/outpace-engine/tree/main/docs/releases)
   (including `1.0.0.md`, `1.0.1.md`, `1.0.2.md`, `1.0.3.md`, `1.1.0.md`, `1.2.0.md`, `1.2.1.md`,
-  `1.3.0.md`, `1.4.0.md`, `1.5.0.md`, `1.5.1.md`, `1.6.0.md` and `1.7.0.md`).
+  `1.3.0.md`, `1.4.0.md`, `1.5.0.md`, `1.5.1.md`, `1.6.0.md`, `1.7.0.md` and `1.8.0.md`).
 - **Milestones:** <https://github.com/outpace-stream/outpace-engine/milestones> track what each
   version covers.
 
@@ -35,7 +35,7 @@ for scope, upgrades and validation limits.
 
 ```bash
 outpace --version
-docker run --rm ghcr.io/outpace-stream/outpace-engine:1.7.0 --version
+docker run --rm ghcr.io/outpace-stream/outpace-engine:1.8.0 --version
 curl "http://127.0.0.1:6878/server/api?method=get_version"   # v1.2.1 and earlier need OUTPACE_ACE_COMPAT=1 on the daemon
 ```
 
@@ -57,11 +57,26 @@ build.
 
 | Tag | Moves? | Architectures | Use for |
 | --- | --- | --- | --- |
-| `X.Y.Z` (e.g. `1.7.0`) | No | amd64, arm64, arm/v7 | Production. Pin this. |
+| `X.Y.Z` (e.g. `1.8.0`) | No | amd64, arm64, arm/v7 | Production. Pin this. |
 | `latest` | With each release | amd64, arm64, arm/v7 | Trying the newest release. |
 | `X.Y.Z-minimal`, `minimal` | Like `X.Y.Z` and `latest` | amd64, arm64, arm/v7 | Smaller `scratch` image. |
 | `edge` | With every merge to `main` | amd64 | Testing unreleased features. |
 | `sha-<commit>` | No | amd64 | Pinning one specific `main` build. |
+
+## v1.8.0 changes
+
+A minor release with one new setting, off by default, and no changed defaults. See the
+[1.8.0 notes](https://github.com/outpace-stream/outpace-engine/blob/main/docs/releases/1.8.0.md):
+
+- Experimental support for public [TVBus](TVBus) channels, turned on with `OUTPACE_ENABLE_TVBUS=1`
+  (#912, #913, #919, #920).
+- H.264 channels whose encoder never sends an IDR frame start much sooner, and play over HLS (#910).
+- `recovery.skipped_behind_live` counts the jumps forward made after falling too far
+  [behind the live edge](Troubleshooting) (#907).
+- A forward jump in a stream's clock no longer counts as media in the
+  [startup buffer](Configuration#playback-and-startup-buffering) (#905, #913).
+- The workspace crates were renamed, which only matters if you build from source: the engine package
+  is now `engine` (#918).
 
 ## v1.7.0 changes
 

@@ -114,7 +114,7 @@ None of these start a stream. Use them for monitoring, never a playback URL.
 | --- | --- | --- |
 | `GET /healthz` | `ok` while the HTTP server runs. Liveness only: it doesn't prove peers or media. | all |
 | `GET /engine` | Version, build, uptime, memory, session occupancy, enabled features, a read-only config summary, live network state (inbound listener, port mapping, DHT) and traffic totals by kind as JSON. See [Engine summary](#engine-summary). | 1.6.0 |
-| `GET /networks` | Provider networks, normally `{"networks":["ace"]}`. (edge) `tvbus` is listed when [TVBus](TVBus) is on. | all |
+| `GET /networks` | Provider networks, normally `{"networks":["ace"]}`. (from v1.8.0) `tvbus` is listed when [TVBus](TVBus) is on. | all |
 | `GET /properties` | Every [property](Properties#reading-properties-over-http): its value and where it comes from, optionally with metadata and every layer. Secrets show only whether they are set. Also `GET /properties/<path>` and `GET /properties/defaults`. `PATCH /properties` [changes them](Properties#changing-properties-over-http). | 1.6.0 |
 | `GET /streams` | Active streams with their viewer count and metadata. | all |
 | `GET /streams/ace/<id>/status` | One stream: start `phase` and `error`, peers, bitrate, server buffer, upload, recovery counters, session occupancy, where the descriptor came from (`resolution`, see [Playing Streams](Playing-Streams)), and `network_path` (`direct` or `proxy`, see [Outbound Proxy](Outbound-Proxy#checking-which-path-is-in-use)). While starting, or shortly after a failed start, only `phase`, `error`, `clients`, `client_list`, `peers` and `network_path`. `404` when neither running nor recently started. | all |

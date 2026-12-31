@@ -23,7 +23,7 @@ Examples use `http://127.0.0.1:6878` and the placeholder id
 | Magnet (`magnet:?xt=urn:btih:...`) | via compat `magnet=` or `outpace play` | Reduced to its infohash, then treated like an infohash. BitTorrent v2 magnets aren't supported. |
 | Local descriptor | `/streams/ace/local%3A<alias>` | [Private Peer Mode](Private-Peer-Mode) only. |
 | Key name (`key:<public key>[/<label>]`) | `/streams/ace/key:<public key>~<label>` | (from v1.5.0) A name a broadcaster owns ([Key names](Broadcasting#key-names)). Resolved through the BitTorrent DHT and your [open resolvers](Resolvers#key-names), and checked against the owner's signature. Not in private peer mode. |
-| TVBus address (`tvbus://<id>`) | `/streams/tvbus/<id>`, or `outpace play tvbus://<id>` | (edge) Off by default and experimental. See [TVBus](TVBus). |
+| TVBus address (`tvbus://<id>`) | `/streams/tvbus/<id>`, or `outpace play tvbus://<id>` | (from v1.8.0) Off by default and experimental. See [TVBus](TVBus). |
 
 A bare 40-hex id on `/streams/ace/` always means a **content id**. Use `ih:<infohash>` for an
 infohash; there is no silent fallback from one to the other.
@@ -763,7 +763,7 @@ Once no lease or viewer holds a stream, it is torn down after the usual
 ### What the compatibility API doesn't do
 
 There is no premium or encrypted content, no accounts, no web UI (a separate
-[Dashboard](Dashboard) is upcoming) or remote control, no general channel lists or EPG, no file
+[Dashboard](Dashboard) runs next to the engine) or remote control, no general channel lists or EPG, no file
 selection beyond the single file (`_idx=0`), no seeking in the original engine's sense, and no VOD. Outpace adds its own [timeshift](Timeshift) commands
 instead.
 

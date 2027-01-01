@@ -10,7 +10,6 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
 use tokio::time::timeout;
 
-const ANY: &str = "127.0.0.1:0";
 /// Longest wait for something that must happen.
 const LIMIT: Duration = Duration::from_secs(10);
 
@@ -77,9 +76,9 @@ impl Engine {
     ) -> Self {
         let dir = TestDir::new("units");
         let mut config = Config {
-            bind: ANY.parse().unwrap(),
-            rtmp_bind: ANY.parse().unwrap(),
-            peer_listen: ANY.parse().unwrap(),
+            bind: any(),
+            rtmp_bind: any(),
+            peer_listen: any(),
             data_dir: dir.to_path_buf(),
             cache_dir: dir.join("cache"),
             networks: vec![],
@@ -228,8 +227,14 @@ async fn free() -> SocketAddr {
     probe.local_addr().unwrap()
 }
 
-/// An IP of 127.0.0.0/8 no one else asks for, so that no parallel test is given the port of an
-/// address [`free`] returned before it is bound again. Only Linux answers on the whole block.
+/// Any port of an address of its own, for a listener.
+fn any() -> SocketAddr {
+    (own_loopback(), 0).into()
+}
+
+/// An IP of 127.0.0.0/8 no one else asks for, so that no parallel test is given the port of a
+/// listener that closed, or of an address [`free`] returned before it is bound again. Only Linux
+/// answers on the whole block.
 fn own_loopback() -> std::net::IpAddr {
     use std::sync::atomic::{AtomicU8, Ordering};
     static NEXT: AtomicU8 = AtomicU8::new(0);
@@ -255,7 +260,7 @@ async fn http_moves_while_old_connections_finish() {
             // The reload's own answer comes back over the listener it replaces.
             engine
                 .apply(
-                    json!({"http.bind": ANY, "http.allowed_hosts": ["tv.example"]}),
+                    json!({"http.bind": any().to_string(), "http.allowed_hosts": ["tv.example"]}),
                     json!(["http"]),
                 )
                 .await;
@@ -317,13 +322,17 @@ async fn an_http_address_in_use_keeps_the_old_listener() {
     with_engine(
         |_, _| {},
         |engine| async move {
-            let occupied = TcpListener::bind(ANY).await.unwrap();
+            let configured = engine.engine().await["config"]["listen"]["http"].clone();
+            let occupied = TcpListener::bind(any()).await.unwrap();
             let taken = occupied.local_addr().unwrap().to_string();
             engine
                 .refuse(json!({ "http.bind": taken }), "http", "bind_failed")
                 .await;
             assert_eq!(recorded_address(&engine.dir), Some(engine.http));
-            assert_eq!(engine.engine().await["config"]["listen"]["http"], ANY);
+            assert_eq!(
+                engine.engine().await["config"]["listen"]["http"],
+                configured
+            );
             // Once the address is free the same pending change applies.
             drop(occupied);
             let (status, body) = engine.reload().await;
@@ -376,7 +385,7 @@ async fn rtmp_moves_while_publishers_stay_connected() {
             };
             wait_until(async || publishing().await).await;
 
-            let occupied = TcpListener::bind(ANY).await.unwrap();
+            let occupied = TcpListener::bind(any()).await.unwrap();
             let taken = occupied.local_addr().unwrap().to_string();
             engine
                 .refuse(
@@ -469,7 +478,7 @@ async fn the_relay_starts_changes_moves_and_stops() {
                 .await;
             assert_eq!(relay_lookup(first).await, 401, "the new token is required");
             // A failed move keeps the old one, tokens included.
-            let occupied = TcpListener::bind(ANY).await.unwrap();
+            let occupied = TcpListener::bind(any()).await.unwrap();
             let taken = occupied.local_addr().unwrap().to_string();
             engine
                 .refuse(json!({ "relay.bind": taken }), "relay", "bind_failed")
@@ -520,7 +529,7 @@ async fn the_peer_listener_moves_with_everything_that_names_it() {
             assert_eq!(*engine.announced.borrow(), Some(first.port()));
             let monitor = engine.reachability.borrow().clone().unwrap();
 
-            let occupied = TcpListener::bind(ANY).await.unwrap();
+            let occupied = TcpListener::bind(any()).await.unwrap();
             let taken = occupied.local_addr().unwrap().to_string();
             engine
                 .refuse(json!({ "peer.listen": taken }), "peer", "bind_failed")
@@ -599,7 +608,7 @@ async fn a_port_mapping_change_keeps_the_peer_listener() {
 async fn casting_uses_the_current_http_address() {
     let dir = TestDir::new("units-cast");
     let config = Config {
-        bind: ANY.parse().unwrap(),
+        bind: any(),
         data_dir: dir.to_path_buf(),
         cache_dir: dir.join("cache"),
         networks: vec![],
@@ -634,7 +643,7 @@ async fn casting_uses_the_current_http_address() {
         |app| app,
         watch::channel(Arc::new(guards)).1,
     );
-    let listener = TcpListener::bind(ANY).await.unwrap();
+    let listener = TcpListener::bind(any()).await.unwrap();
     let first = listener.local_addr().unwrap();
     let serving = units.start_http(listener, app).await;
     assert_eq!(cast.http_bind(), Some(first));
@@ -741,7 +750,7 @@ async fn srt_starts_changes_in_place_moves_and_stops() {
                 )
                 .await;
             assert!(taken(first));
-            let occupied = std::net::UdpSocket::bind(ANY).unwrap();
+            let occupied = std::net::UdpSocket::bind(any()).unwrap();
             let address = occupied.local_addr().unwrap().to_string();
             engine
                 .refuse(
@@ -841,7 +850,7 @@ async fn http_stays_when_its_new_address_cannot_be_recorded() {
 async fn shutdown_waits_for_port_mapping_removal() {
     let dir = TestDir::new("units-unmap-shutdown");
     let config = Config {
-        bind: ANY.parse().unwrap(),
+        bind: any(),
         data_dir: dir.to_path_buf(),
         cache_dir: dir.join("cache"),
         networks: vec![],

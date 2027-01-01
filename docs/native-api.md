@@ -974,3 +974,9 @@ The separate `OUTPACE_LIVE_AUDIO_NORMALIZE` switch normalizes the shared source 
 both TS and HLS, superseding HLS-only conversion when both are set. Per-request
 transcoding hints do not configure conversion. Both switches are off by default;
 see [audio prerequisites and limits](live-audio.md).
+
+## Channel lists
+
+With `OUTPACE_ENABLE_LISTS=1`, manage subscriptions at `/lists` and `/lists/{id}`,
+browse `/channels` and export `/playlist.m3u` or `/lists/{id}/playlist.m3u`.
+See [channel lists](wiki/Channel-Lists.md) for request bodies, filters and refresh policy.

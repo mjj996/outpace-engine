@@ -326,6 +326,12 @@ Off by default. See [Timeshift](Timeshift).
 | --- | --- | --- | --- | --- |
 | `OUTPACE_ENABLE_CAST`<br>`cast.enabled` | `false` | boolean | 1.2.0 | `1` or `true` adds the `/cast/*` routes for DLNA/UPnP media renderers. Discovery runs only when `GET /cast/targets` is called, and its result is cached for 60 seconds. `OUTPACE_BIND` must be reachable from the renderer. See [Casting](Casting). |
 
+## Channel lists
+
+| Setting | Default | Accepted values | Avail. | Notes |
+| --- | --- | --- | --- | --- |
+| `OUTPACE_ENABLE_LISTS`<br>`lists.enabled` | `false` | boolean | main | Enable [channel lists](Channel-Lists), public HTTP(S) subscriptions and M3U exports. Incompatible with private peer mode. |
+
 ## TVBus
 
 | Setting | Default | Accepted values | Avail. | Notes |
@@ -669,6 +675,7 @@ The repository's `compose.yml` also reads these. They configure Compose, not the
 Compose only passes a fixed list of daemon settings from `.env` into the container:
 `OUTPACE_BROADCAST_SOURCES`, `OUTPACE_ALLOW_NON_GLOBAL_BROADCAST_SOURCE`,
 `OUTPACE_ENABLE_INBOUND`, `OUTPACE_ENABLE_SEEDING`, `OUTPACE_ENABLE_PORT_MAPPING`,
+`OUTPACE_ENABLE_LISTS`,
 `OUTPACE_CACHE_TYPE`, `OUTPACE_CACHE_DIR`, `OUTPACE_SEED_STORE_BYTES`, `OUTPACE_ACE_COMPAT`,
 `OUTPACE_COMPAT_ACESTREAM_SERVICES`, `OUTPACE_ALLOWED_HOSTS`, `OUTPACE_HOST_CHECK` and
 `OUTPACE_MEDIA_CORS_ORIGINS`.

@@ -35,6 +35,21 @@ broadcast destinations are discarded; loopback/private peers remain usable for
 local deployments, while globally routable senders may only refer globally
 routable destinations.
 
+A whole-pool stall is an exception to that ordering. When a `PoolStale` or
+`PeerLost` rebuild starts with at least two candidates that produced contiguous
+output in the last 30 seconds and stalled or left the pool in the last two
+seconds, those candidates (with at most two failures, and
+no rejection or hold) lose their failure cooldown, have their exploration count
+reset, and rank first within their exploration cohort for up to 10 seconds in the
+eligible order and in each connection wave. Without this, the stall cooldown kept
+them out of the whole rebuild round, and their admission put them behind every
+untouched referral; on a live swarm whose two live-edge peers dropped together,
+the round spent 15-25 seconds on 3-second timeouts of stale PEX endpoints while
+the same producers would have served the head at once. The preference is consumed
+when applied, so a producer that reconnects with nothing newer is not redialed
+first again until it produces output. A single stale producer keeps the ordinary
+path, so a stale relay still yields to a learned source.
+
 Failures and stalled pools use a 1, 2, 4, 8-second exponential cooldown, capped at
 four seconds for priority sources. Contiguous media output resets a productive
 peer's failure history. Cooling known candidates are retried without waiting for

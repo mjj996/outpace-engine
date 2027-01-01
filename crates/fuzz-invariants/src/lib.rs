@@ -352,3 +352,22 @@ pub fn media_resync(data: &[u8]) {
         assert_eq!(parts.concat(), whole);
     }
 }
+
+pub fn lists(data: &[u8]) {
+    if data.len() > MAX_INPUT {
+        return;
+    }
+    let Ok(input) = std::str::from_utf8(data) else {
+        return;
+    };
+    if let Ok(parsed) = ::lists::parse(input) {
+        assert!(parsed.channels.len() <= ::lists::MAX_ROWS);
+        for c in &parsed.channels {
+            assert!(c.id.bytes().all(|b| b.is_ascii_alphanumeric()));
+            assert!(matches!(c.network.as_str(), "ace" | "tvbus"));
+        }
+        let output = ::lists::playlist("http://localhost", &parsed.channels);
+        assert_eq!(output.lines().count(), 1 + 2 * parsed.channels.len());
+        assert_eq!(::lists::parse(input).unwrap(), parsed);
+    }
+}

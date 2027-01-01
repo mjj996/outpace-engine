@@ -82,7 +82,7 @@ Use the id of a current public stream. Add `.m3u8` to the URL for HLS. From a te
 
 ## How do I use Outpace with Jellyfin, Dispatcharr or other IPTV tools?
 
-Put the native stream URL in your M3U playlist, one entry per channel:
+Use the [generated M3U playlist](Channel-Lists) or put one native stream URL per channel in your own file.
 
 ```text
 #EXTM3U
@@ -129,8 +129,8 @@ No. Only public, unencrypted content is supported, and that won't change.
 ## What are the main differences and limitations compared with the official engine?
 
 - **Content:** only public, unencrypted streams.
-- **No application features:** no accounts, subscriptions, remote control, channel lists or
-  EPG. The engine is headless; the web [Dashboard](Dashboard) is a separate container.
+- The engine supports [user-supplied channel lists](Channel-Lists). There are no accounts,
+  paid subscriptions, remote control or EPG. The web [Dashboard](Dashboard) runs separately.
 - **Search is separate:** [service-backed name search](Stream-Search) needs a default-off opt-in
   and uses external plain HTTP services. No operator API key is required; HTTP compatibility
   alone does not enable it.

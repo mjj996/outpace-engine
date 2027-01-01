@@ -56,6 +56,9 @@ pub fn validate_private_config(
         if config.relay.is_some() {
             return Err(PrivateConfigError("private_mode_conflict_resolver_relay"));
         }
+        if config.enable_lists {
+            return Err(PrivateConfigError("private_mode_conflict_lists"));
+        }
         // TVBus contacts its brokers and whatever peers they name.
         if config.enable_tvbus {
             return Err(PrivateConfigError("private_mode_conflict_tvbus"));
@@ -133,6 +136,12 @@ mod tests {
             assert!(normalize_private_env(&mut config, inbound, mapping, trackers).is_err());
         }
         normalize_private_env(&mut config, Some(false), Some(false), false).unwrap();
+        config.enable_lists = true;
+        assert_eq!(
+            validate_private_config(&config, &[]).unwrap_err().0,
+            "private_mode_conflict_lists"
+        );
+        config.enable_lists = false;
         config.enable_tvbus = true;
         assert_eq!(
             validate_private_config(&config, &[]).unwrap_err().0,

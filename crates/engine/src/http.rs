@@ -71,6 +71,7 @@ use streams::*;
 use vod::*;
 
 mod leases;
+pub(crate) mod lists;
 
 use leases::AceDirectLeaseGuard;
 pub use leases::AceSessionStore;

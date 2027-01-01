@@ -27,6 +27,7 @@ rather than only their rejection paths.
 | `media_resync` | MPEG-TS resync, PCR timing, startup gating, HLS segmentation | Resynced and gated outputs are packet-aligned and independent of chunk size; segments concatenate back to the input |
 | `tvbus_messages` | TVBus peer messages and channel addresses | Borrowed parts stay inside their message; a message is never accepted before its last byte; scrambling round-trips |
 | `tvbus_datagrams` | TVBus's modified ENet and KCP, with one connection established | Readers get whole messages, never more bytes than arrived; no reply flood; the driver never spins; every connection ends in bounded time |
+| `lists` | Channel lists and M3U export | Deterministic parsing, bounded rows, safe path segments and exactly two output lines per entry |
 
 Inputs are capped at 16 KiB (`fuzz_invariants::MAX_INPUT`).
 
@@ -45,7 +46,7 @@ cargo +nightly fuzz run metadata fuzz/corpus/metadata crates/fuzz-invariants/cor
 ```
 
 Replace `metadata` with `peer_frames`, `peer_extensions`, `media_resync`, `tvbus_messages`
-or `tvbus_datagrams`. A crash writes input to `fuzz/artifacts/<target>/`; reproduce it with
+`tvbus_datagrams` or `lists`. A crash writes input to `fuzz/artifacts/<target>/`; reproduce it with
 `cargo +nightly fuzz run <target> fuzz/artifacts/<target>/<file>`.
 
 ## Adding seeds

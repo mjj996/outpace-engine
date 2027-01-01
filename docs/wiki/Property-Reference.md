@@ -125,6 +125,7 @@ Columns:
 | `broadcast.key_names` | `OUTPACE_BROADCAST_KEY_NAMES` | `bool` | `false` | now (new identity admissions) | live (new identity admissions) |  | Give every broadcast a self-certifying `key:` name. |
 | `support.sources` | `OUTPACE_SUPPORT_SOURCES` | `map` | `(unset)` | reload | reload (support) | secret | Autonomous support sources. |
 | `cast.enabled` | `OUTPACE_ENABLE_CAST` | `bool` | `false` | now | live (now) |  | Serve the DLNA/UPnP casting routes. |
+| `lists.enabled` | `OUTPACE_ENABLE_LISTS` | `bool` | `false` | restart | restart |  | Serve channel lists and M3U export. |
 | `tvbus.enabled` | `OUTPACE_ENABLE_TVBUS` | `bool` | `false` | restart | restart |  | Play public TVBus channels. |
 | `proxy.url` | `OUTPACE_PROXY` | `string` | `(unset)` | restart | restart | secret | Outbound SOCKS5 proxy URL. |
 | `proxy.mode` | `OUTPACE_PROXY_MODE` | `enum(off, on, fallback)` | `"off"` | restart | restart |  | When peer, tracker and catalog connections use the proxy. |

@@ -450,3 +450,9 @@ ranges retain their content owner until the last range is dropped. This limits
 provider ownership, not RSS or exact socket counts during asynchronous cleanup.
 There is no separate aggregate seed-store byte budget. CLI `outpace play` is
 unaffected.
+
+## Channel lists
+
+`OUTPACE_ENABLE_LISTS` (`lists.enabled`, boolean, default false) enables [persistent channel
+lists](wiki/Channel-Lists.md) and playlist export after restart. Subscriptions fetch public
+HTTP(S) URLs. Private peer mode rejects this setting.

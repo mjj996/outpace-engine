@@ -4,7 +4,8 @@ type Target = (&'static str, fn(&[u8]));
 
 #[test]
 fn replay_committed_synthetic_inputs() {
-    let targets: [Target; 6] = [
+    let targets: [Target; 7] = [
+        ("lists", fuzz_invariants::lists),
         ("metadata", fuzz_invariants::metadata),
         ("peer_frames", fuzz_invariants::peer_frames),
         ("peer_extensions", fuzz_invariants::peer_extensions),
@@ -33,6 +34,14 @@ fn replay_committed_synthetic_inputs() {
 
 #[test]
 fn positive_controls_reach_accepted_paths() {
+    for input in [
+        include_str!("../corpus/lists/m3u"),
+        include_str!("../corpus/lists/w3u"),
+        include_str!("../corpus/lists/text"),
+        include_str!("../corpus/lists/csv"),
+    ] {
+        assert_eq!(lists::parse(input).unwrap().channels.len(), 1);
+    }
     use acestream_wire::bencode::Bencode;
     use acestream_wire::message::PeerMessage;
     use media::audio::LiveAudioSelection;

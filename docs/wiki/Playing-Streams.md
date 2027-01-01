@@ -763,9 +763,11 @@ Once no lease or viewer holds a stream, it is torn down after the usual
 ### What the compatibility API doesn't do
 
 There is no premium or encrypted content, no accounts, no web UI (a separate
-[Dashboard](Dashboard) runs next to the engine) or remote control, no general channel lists or EPG, no file
+[Dashboard](Dashboard) runs next to the engine) or remote control, no built-in catalogue or EPG, no file
 selection beyond the single file (`_idx=0`), no seeking in the original engine's sense, and no VOD. Outpace adds its own [timeshift](Timeshift) commands
 instead.
+
+[Channel lists and M3U export](Channel-Lists) use the native API and work with compatibility off.
 
 [Stream-name search](Stream-Search) is a separate, default-off AceStream services adapter. Enabling `OUTPACE_ACE_COMPAT` alone does not add search, and
 `get_content_id` still does not convert an infohash to a content ID. Select results using

@@ -426,6 +426,7 @@ fn env_config() -> Result<Config, Box<dyn std::error::Error>> {
     bool_env_override(&mut config.hls_as_ts, &props::STREAM_ORIGIN_HLS_AS_TS)?;
     bool_env_override(&mut config.metrics, &props::DIAGNOSTICS_METRICS_ENABLED)?;
     bool_env_override(&mut config.enable_cast, &props::CAST_ENABLED)?;
+    bool_env_override(&mut config.enable_lists, &props::LISTS_ENABLED)?;
     bool_env_override(&mut config.enable_tvbus, &props::TVBUS_ENABLED)?;
     config.proxy = crate::outbound_proxy::settings_from_env()?;
     config.catalog_hosts =
@@ -1729,6 +1730,12 @@ async fn serve_http_inner(
         let manager = state.manager.clone();
         let networks = state.networks.clone();
         let mut app = crate::http::router_with_gates(state, Some(support), Some(cast), true);
+        if config.enable_lists {
+            app = app.merge(
+                crate::http::lists::router(config.data_dir.join("lists.json"), config.enable_tvbus)
+                    .await?,
+            );
+        }
         app = crate::engine_summary::mount_with_properties(
             app,
             summary,

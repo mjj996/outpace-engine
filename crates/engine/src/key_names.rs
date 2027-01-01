@@ -672,6 +672,17 @@ pub fn load_or_create_seed(data_dir: &Path) -> io::Result<[u8; 32]> {
 /// file is never touched and the call fails with `AlreadyExists`: on unix the temporary file
 /// is hard-linked into place, which fails if `path` exists, so two creators cannot race.
 fn write_private(path: &Path, bytes: &[u8], replace: bool) -> io::Result<()> {
+    let dir = publish_private(path, bytes, replace)?;
+    crate::dir_sync::sync_directory(dir)
+}
+
+/// On success the new contents are visible. The caller must sync the returned
+/// directory separately, so a durability failure cannot be mistaken for a failed rename.
+pub(crate) fn publish_private<'a>(
+    path: &'a Path,
+    bytes: &[u8],
+    replace: bool,
+) -> io::Result<&'a Path> {
     let dir = path.parent().unwrap_or_else(|| Path::new("."));
     let file_name = path
         .file_name()
@@ -708,7 +719,7 @@ fn write_private(path: &Path, bytes: &[u8], replace: bool) -> io::Result<()> {
     // After a rename the temporary name is gone; after a link (or a failure) it is removed.
     let _ = std::fs::remove_file(&tmp);
     written?;
-    crate::dir_sync::sync_directory(dir)
+    Ok(dir)
 }
 
 fn read_seed(path: &Path) -> io::Result<[u8; 32]> {

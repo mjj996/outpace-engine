@@ -51,6 +51,7 @@ content streamed, broadcast, or shared using Outpace.
   for players that only handle AAC.
 - **Takes part in the swarm.** By default it uploads to other peers and accepts inbound peer
   connections, as the original engine does. You can turn this off for a download-only node.
+- **[Channel lists and M3U export](Channel-Lists).** Import your own lists and serve a combined playlist to IPTV clients.
 - **Broadcasts.** You can publish your own MPEG-TS feed into a new signed swarm over HTTP, RTMP,
   an HTTP pull source or (in builds that include it) encrypted SRT.
 - **Replaces the engine for most clients.** An optional compatibility layer serves the common
@@ -59,7 +60,7 @@ content streamed, broadcast, or shared using Outpace.
 ## What Outpace is not
 
 - It does **not** play premium, encrypted or protected content. That is a permanent non-goal.
-- It is **not** a full clone of the closed engine. There are no accounts, subscriptions, EPG or
+- It is **not** a full clone of the closed engine. There are no accounts, paid subscriptions, EPG or
   general channel catalogues. The compatibility API is a documented subset.
 - The engine itself stays headless. The web [Dashboard](Dashboard), outpace-dash, is a separate
   container that talks to it.

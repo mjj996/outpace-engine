@@ -1064,8 +1064,12 @@ impl PoolActor<'_> {
             }
             Ok(None) => (),
             Err(addr) => {
-                self.candidates.explored(addr);
-                record_pool_losses(self.candidates, &mut self.loss_count, [addr]);
+                record_activation_failure(
+                    self.candidates,
+                    &mut self.loss_count,
+                    addr,
+                    Instant::now(),
+                );
             }
         }
         // Reservation consumption may have been observed on an earlier busy

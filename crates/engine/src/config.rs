@@ -541,6 +541,8 @@ config_with_root_redaction! {
     pub enable_cast: bool,
     /// Play public TVBus channels (`/streams/tvbus/...`). Off by default.
     pub enable_tvbus: bool,
+    /// Enable persistent channel lists and M3U export.
+    pub enable_lists: bool,
     /// Allow the outpace raw-transport-hash BEP-9 content-id fallback. Defaults off.
     pub bep9_content_id_fallback: bool,
     /// Last-known-good live descriptors kept under `<data_dir>/descriptors` and used only when
@@ -672,6 +674,7 @@ impl Default for Config {
             hls_as_ts: false,
             enable_cast: false,
             enable_tvbus: false,
+            enable_lists: false,
             metrics: false,
             bep9_content_id_fallback: false,
             descriptor_fallback_entries: DEFAULT_DESCRIPTOR_FALLBACK_ENTRIES,

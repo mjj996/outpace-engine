@@ -1,5 +1,8 @@
 # Jellyfin
 
+For an automatically updated M3U source, enable [channel lists](Channel-Lists) and use
+`http://outpace:6878/playlist.m3u` with a reachable engine address.
+
 Jellyfin's Live TV can use Outpace as an **M3U tuner**. You write a playlist with one native
 Outpace URL per channel, add it to Jellyfin, and Jellyfin opens the URL when someone tunes in.
 No add-on, plugin or compatibility mode is needed.

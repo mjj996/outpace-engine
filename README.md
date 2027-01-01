@@ -164,7 +164,7 @@ For a production setup, use the repository's [`compose.yml`](compose.yml) and
 ### Connect your apps
 
 - **Jellyfin, Dispatcharr and other IPTV tools:** put the stream URL above in your M3U playlist.
-  No handshake is needed.
+  Or enable [channel lists](docs/wiki/Channel-Lists.md) and subscribe to `/playlist.m3u`.
 - **Apps built for the Ace Stream engine:** point them at Outpace as they are. The supported
   `/ace/getstream?id=…`, `/ace/manifest.m3u8` and `/server/api` routes are on by default; set
   `OUTPACE_ACE_COMPAT=0` to turn them off.

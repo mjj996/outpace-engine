@@ -76,7 +76,7 @@ await manager shutdown before destroying the runtime so children and pumps are
 reaped; Drop only signals cancellation.
 
 Synthetic codec acceptance is optional locally: run
-`OUTPACE_TEST_HLS_AUDIO_FFMPEG=1 cargo test -p ace-engine --test hls_audio_ffmpeg -- --nocapture`.
+`OUTPACE_TEST_HLS_AUDIO_FFMPEG=1 cargo test -p engine --test hls_audio_ffmpeg -- --nocapture`.
 Without opt-in it prints an explicit skip. Opt-in requires FFmpeg/ffprobe,
 synthetic video/sine inputs and AC3/MP2/MP3/AAC encoders; a missing prerequisite
 fails the suite. The designated CI job always opts in. No public media is used.
@@ -86,7 +86,7 @@ FFmpeg binary and FFmpeg/ffprobe available, run:
 
 ```sh
 OUTPACE_TEST_HLS_AUDIO_FFMPEG=1 OUTPACE_TEST_NORMALIZER_FFMPEG_PATH=/usr/bin/ffmpeg \
-  cargo test -p ace-engine --test hls_audio_ffmpeg \
+  cargo test -p engine --test hls_audio_ffmpeg \
   shared_live_ts_normalizes_ac3_and_mp2_for_two_viewers_and_native_hls -- --ignored --exact
 ```
 

@@ -16,14 +16,14 @@ use futures_util::StreamExt;
 
 use crate::assertions::PeerStats;
 
-/// Prefix marking a base64url-encoded transport-file URL id (mirrors ace-engine's
+/// Prefix marking a base64url-encoded transport-file URL id (mirrors the engine's
 /// `transport_url` module so an outpace consumer resolves the same descriptor an
 /// engine consumer attaches to).
 const TURL_PREFIX: &str = "turl-";
 
 /// Encode a descriptor URL into outpace's `turl-<base64url(url)>` stream id.
 ///
-/// Identical scheme to `ace_engine::transport_url::encode_transport_url`: base64url
+/// Identical scheme to `engine::transport_url::encode_transport_url`: base64url
 /// (unpadded) of the raw URL bytes behind a `turl-` prefix, yielding a single
 /// URL-path-safe segment usable as `/streams/ace/<id>.ts`.
 pub fn encode_transport_url(url: &str) -> Result<String> {
@@ -438,8 +438,8 @@ mod tests {
     use serde_json::json;
 
     #[test]
-    fn turl_encoding_matches_ace_engine_scheme() {
-        // Same vector shape ace_engine::transport_url round-trips.
+    fn turl_encoding_matches_the_engine_scheme() {
+        // Same vector shape engine::transport_url round-trips.
         let url = "http://172.28.0.1:7002/baseline.acelive";
         let id = encode_transport_url(url).unwrap();
         assert!(id.starts_with("turl-"));

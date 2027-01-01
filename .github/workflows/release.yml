@@ -34,10 +34,10 @@ jobs:
           set -euo pipefail
 
           cargo_version="$(cargo metadata --format-version 1 --no-deps \
-            | jq -r '.packages[] | select(.name == "ace-engine") | .version')"
+            | jq -r '.packages[] | select(.name == "engine") | .version')"
 
           if [[ -z "$cargo_version" || "$cargo_version" == "null" ]]; then
-            echo "::error::Could not read the ace-engine version from cargo metadata."
+            echo "::error::Could not read the engine version from cargo metadata."
             exit 1
           fi
 
@@ -117,13 +117,13 @@ jobs:
       - name: Test Windows executable resolution
         if: contains(matrix.target, 'windows')
         shell: bash
-        run: cargo test --locked -p ace-engine --lib --target "${{ matrix.target }}" executable_resolution_tests
+        run: cargo test --locked -p engine --lib --target "${{ matrix.target }}" executable_resolution_tests
 
       - name: Build release binary
         shell: bash
         run: |
           # The dist profile (Cargo.toml) is the size-optimised release profile.
-          cargo build --locked --profile dist -p ace-engine --bin "$BIN_NAME" --target "${{ matrix.target }}" \
+          cargo build --locked --profile dist -p engine --bin "$BIN_NAME" --target "${{ matrix.target }}" \
             $(sh tools/release/allocator-features.sh "${{ matrix.target }}")
 
       - name: Check Windows runtime imports
@@ -317,7 +317,7 @@ jobs:
 
       # Same size-optimised profile as every other release archive.
       - name: Build release binary
-        run: cargo build --locked --profile dist -p ace-engine --bin "$BIN_NAME" --target "$TARGET"
+        run: cargo build --locked --profile dist -p engine --bin "$BIN_NAME" --target "$TARGET"
 
       # The PR-time check (android.yml) builds --release, so smoke the dist binary shipped here.
       - name: Start emulated daemon and check health

@@ -81,12 +81,16 @@ jobs:
             echo "::error::${TAG} has no tools/ci/smoke_daemon.sh; backfill v1.0.0 or later."
             exit 1
           fi
-          cargo_version="$(cargo metadata --format-version 1 --no-deps \
-            | jq -r '.packages[] | select(.name == "ace-engine") | .version')"
+          # The package was called ace-engine up to v1.7.0, so find it by its binary.
+          read -r package cargo_version <<<"$(cargo metadata --format-version 1 --no-deps \
+            | jq -r --arg bin "$BIN_NAME" '.packages[]
+              | select(any(.targets[]; .name == $bin and (.kind | index("bin"))))
+              | "\(.name) \(.version)"')"
           if [[ "$cargo_version" != "$VERSION" ]]; then
-            echo "::error::${TAG} builds ace-engine ${cargo_version}, not ${VERSION}."
+            echo "::error::${TAG} builds ${package} ${cargo_version}, not ${VERSION}."
             exit 1
           fi
+          echo "PACKAGE=${package}" >> "$GITHUB_ENV"
 
       - name: Install Rust
         uses: actions-rust-lang/setup-rust-toolchain@v2
@@ -103,7 +107,7 @@ jobs:
       # Same size-optimised profile as release.yml. Every tag this job accepts (v1.0.0 and
       # later) defines [profile.dist].
       - name: Build release binary
-        run: cargo build --locked --profile dist -p ace-engine --bin "$BIN_NAME" --target "$TARGET"
+        run: cargo build --locked --profile dist -p "$PACKAGE" --bin "$BIN_NAME" --target "$TARGET"
 
       - name: Start emulated daemon and check health
         shell: bash

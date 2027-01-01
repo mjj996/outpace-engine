@@ -41,7 +41,7 @@ jobs:
           target: ${{ env.TARGET }}
 
       - name: Build release binary
-        run: cargo build --locked --release -p ace-engine --bin outpace --target "$TARGET" $(sh tools/release/allocator-features.sh "$TARGET")
+        run: cargo build --locked --release -p engine --bin outpace --target "$TARGET" $(sh tools/release/allocator-features.sh "$TARGET")
 
       - name: Install nfpm
         run: echo "$(packaging/linux/install-nfpm.sh "$RUNNER_TEMP/nfpm")" >> "$GITHUB_PATH"
@@ -49,7 +49,7 @@ jobs:
       - name: Build packages
         run: |
           version="$(cargo metadata --format-version 1 --no-deps \
-            | jq -r '.packages[] | select(.name == "ace-engine") | .version')"
+            | jq -r '.packages[] | select(.name == "engine") | .version')"
           packaging/linux/build.sh "$TARGET" "$version" "target/$TARGET/release/outpace" dist
 
       - name: Verify systemd unit

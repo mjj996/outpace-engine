@@ -2,15 +2,15 @@
 
 ## Project Structure & Module Organization
 
-Crates live under `crates/`: `ace-wire` for peer-wire codecs, `ace-tracker` for tracker access, `ace-peer` for peer sessions, `ace-swarm` for discovery/download/seeding, `ace-media` for media helpers, `ace-resolve` for name resolution (names, records, sources, and the chain policy), `ace-log` for the `alog!` logging macro, `ace-fuzz` for parser invariants and committed fuzz seeds, and `ace-engine` for the daemon, HTTP API, CLI, HLS, RTMP, and broadcasts. The libFuzzer targets live in the separate nightly workspace under `fuzz/`. Integration tests live in crate `tests/`; smaller tests sit beside modules. Fixtures are under `tests/vectors/`. User documentation is in `docs/wiki/` (published as the GitHub wiki); protocol and design docs are in `docs/protocol/` and `docs/superpowers/`; reverse-engineering helpers are under `tools/ghidra/`.
+Crates live under `crates/`: `acestream-wire` for peer-wire codecs, `acestream-tracker` for tracker access, `acestream-peer` for peer sessions, `acestream-swarm` for discovery/download/seeding, `media` for media helpers, `resolve` for name resolution (names, records, sources, and the chain policy), `tvbus` for the TVBus network client, `logging` for the `alog!` logging macro, `fuzz-invariants` for parser invariants and committed fuzz seeds, and `engine` for the daemon, HTTP API, CLI, HLS, RTMP, and broadcasts. A network's crates start with the network's name (`acestream-*`, `tvbus`); every other crate is shared and has a plain name. A shared library crate never depends on a network's crate, and no crate is published to crates.io (`publish = false`). The libFuzzer targets live in the separate nightly workspace under `fuzz/`. Integration tests live in crate `tests/`; smaller tests sit beside modules. Fixtures are under `tests/vectors/`. User documentation is in `docs/wiki/` (published as the GitHub wiki); protocol and design docs are in `docs/protocol/` and `docs/superpowers/`; reverse-engineering helpers are under `tools/ghidra/`.
 
 ## Build, Test, and Development Commands
 
 - `cargo test --workspace`: run the normal offline test suite.
 - `cargo clippy --workspace --all-targets -- -D warnings`: run the local lint gate with warnings denied.
 - `cargo fmt --all --check`: verify Rust formatting before submitting.
-- `cargo run -p ace-engine --bin outpace -- serve`: start the daemon.
-- `cargo build --release -p ace-engine --bin outpace`: build the release binary.
+- `cargo run -p engine --bin outpace -- serve`: start the daemon.
+- `cargo build --release -p engine --bin outpace`: build the release binary.
 
 ## Local Build Storage & Worktree Hygiene
 
@@ -38,7 +38,7 @@ Use the pinned Rust toolchain in `rust-toolchain.toml` and `rustfmt`. Follow Rus
 
 ### Logging
 
-`ace-log`'s `alog!` is the only logging macro in the workspace (dependency-free by choice: no `log`, no `tracing`). Use it for **operational events** — anything read after the fact out of a log file — as `alog!("[tag] message")`, where `[tag]` names the module (`[dht]`, `[portmap]`, `[hls]`). Use plain `eprintln!` only for **user-facing output** a human reads live: the `outpace: listening on …` startup banner, `outpace play: …` CLI progress, and test-skip notices. `tools/swarmtest` is an operator-driven harness and is exempt entirely, and so is `tools/bouncecast`, a standalone test-signal generator that deliberately shares no code with Outpace. The library crates (`ace-media`, `ace-peer`, `ace-resolve`, `ace-tracker`, `ace-wire`) return errors instead of logging; keep them silent.
+`logging`'s `alog!` is the only logging macro in the workspace (dependency-free by choice: no `log`, no `tracing`). Use it for **operational events** — anything read after the fact out of a log file — as `alog!("[tag] message")`, where `[tag]` names the module (`[dht]`, `[portmap]`, `[hls]`). Use plain `eprintln!` only for **user-facing output** a human reads live: the `outpace: listening on …` startup banner, `outpace play: …` CLI progress, and test-skip notices. `tools/swarmtest` is an operator-driven harness and is exempt entirely, and so is `tools/bouncecast`, a standalone test-signal generator that deliberately shares no code with Outpace. The library crates (`media`, `acestream-peer`, `resolve`, `acestream-tracker`, `acestream-wire`, `tvbus`) return errors instead of logging; keep them silent.
 
 ## Performance & Efficiency
 
@@ -46,14 +46,14 @@ Performance and resource efficiency are core goals of outpace, on equal footing 
 
 - A regression is any measurable loss in startup time, playback smoothness or latency, throughput, CPU use, memory use, allocations on hot paths, or binary size. A fix or feature that introduces one is not complete.
 - Hot paths include peer-wire decode and encode, the peer session receive loop, piece verification and reassembly, the seed store and serving, and TS/HLS output. A change to one needs a before/after measurement in the PR, taken on the same machine with a release build.
-- Use the existing tools. The bounded synthetic benchmarks are `#[ignore]` tests run in release mode, for example `cargo test --release --locked -p ace-wire live_chunk_inspection_measurement -- --ignored --nocapture`; the others are `receive_buffer_measurement` (`ace-peer`) and `shared_serving_measurement` (`ace-swarm`). Use `tools/memsoak/` for memory over real playback and `tools/abcompare/` for startup and playback against the original engine. Add a bounded benchmark when a hot path has none.
+- Use the existing tools. The bounded synthetic benchmarks are `#[ignore]` tests run in release mode, for example `cargo test --release --locked -p acestream-wire live_chunk_inspection_measurement -- --ignored --nocapture`; the others are `receive_buffer_measurement` (`acestream-peer`) and `shared_serving_measurement` (`acestream-swarm`). Use `tools/memsoak/` for memory over real playback and `tools/abcompare/` for startup and playback against the original engine. Add a bounded benchmark when a hot path has none.
 - Prefer designs that avoid per-chunk allocation and copies, unbounded buffers or queues, busy polling, and extra tasks or threads per peer. Keep every buffer, cache and channel bounded and sized deliberately.
 - Do not add a dependency, feature flag or background loop without weighing its CPU, memory and binary-size cost.
 - If a trade-off is unavoidable, for example a correctness or security fix that costs time, measure it, state the cost in the PR, and get explicit maintainer sign-off. Never accept a regression silently.
 
 ## Testing Guidelines
 
-Use `#[tokio::test]` for async behavior and regular unit tests for pure parsing or scheduling logic. Keep live-network tests marked `#[ignore]` and document required environment variables, as existing tests do for `ACE_INFOHASH`, `ACE_PEER`, and `ACE_TRANSPORT_FILE`. For live validation, keep Cloudflare WARP off and pass a current public content id from the gitignored `acestream-ids.txt` registry via the environment; live infohashes rotate, so resolve them at runtime rather than recording them. Never hardcode a content id, infohash, or stream name into a test — see AceStream Identifier Hygiene below. Update `tests/vectors/` when fixing wire-format, identity, transport, or media parsing. When a change touches a parser of untrusted bytes (metadata, peer-wire frames and handshakes, peer extensions, MPEG-TS), keep its `ace-fuzz` invariants and seeds current; `cargo test --workspace` replays the committed seeds, and `docs/testing/fuzzing.md` covers running a libFuzzer campaign.
+Use `#[tokio::test]` for async behavior and regular unit tests for pure parsing or scheduling logic. Keep live-network tests marked `#[ignore]` and document required environment variables, as existing tests do for `ACE_INFOHASH`, `ACE_PEER`, and `ACE_TRANSPORT_FILE`. For live validation, keep Cloudflare WARP off and pass a current public content id from the gitignored `acestream-ids.txt` registry via the environment; live infohashes rotate, so resolve them at runtime rather than recording them. Never hardcode a content id, infohash, or stream name into a test — see AceStream Identifier Hygiene below. Update `tests/vectors/` when fixing wire-format, identity, transport, or media parsing. When a change touches a parser of untrusted bytes (metadata, peer-wire frames and handshakes, peer extensions, MPEG-TS), keep its `fuzz-invariants` invariants and seeds current; `cargo test --workspace` replays the committed seeds, and `docs/testing/fuzzing.md` covers running a libFuzzer campaign.
 
 ### Live comparison workflow
 
@@ -74,7 +74,7 @@ Use `#[tokio::test]` for async behavior and regular unit tests for pure parsing 
 
 ## Commit & Pull Request Guidelines
 
-Keep the root checkout on `main`; do feature work in separate worktrees that track topic branches, for example `git worktree add ../outpace-fix-dht -b fix/dht-correlation main`. Use conventional branch prefixes such as `feat/`, `fix/`, `docs/`, `test/`, or `chore/`, and commit subjects such as `fix(ace-swarm): correlate dht responses`. Keep PR titles brief and concise. PR descriptions should summarize behavior, list commands run, call out network, Docker, release, or env-var impact, state the performance impact (with before/after numbers for hot-path changes, or why there is none), name the wiki pages updated, and include logs or CLI/API examples. Release tags are `vX.Y.Z`; update crate versions before tagging.
+Keep the root checkout on `main`; do feature work in separate worktrees that track topic branches, for example `git worktree add ../outpace-fix-dht -b fix/dht-correlation main`. Use conventional branch prefixes such as `feat/`, `fix/`, `docs/`, `test/`, or `chore/`, and commit subjects such as `fix(acestream-swarm): correlate dht responses`. Keep PR titles brief and concise. PR descriptions should summarize behavior, list commands run, call out network, Docker, release, or env-var impact, state the performance impact (with before/after numbers for hot-path changes, or why there is none), name the wiki pages updated, and include logs or CLI/API examples. Release tags are `vX.Y.Z`; update crate versions before tagging.
 
 ### Agent Branch Requirements
 

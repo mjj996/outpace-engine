@@ -176,7 +176,7 @@ continuations, viewer isolation, racing and stale commands, stale URLs, source
 replacement, expiry and stop. A decoder-level check is opt-in:
 
 ```sh
-cargo test -p ace-engine --test media_history -- --ignored --nocapture
+cargo test -p engine --test media_history -- --ignored --nocapture
 ```
 
 It needs `ffmpeg` and `ffprobe` (override with `FFMPEG` / `FFPROBE`), generates

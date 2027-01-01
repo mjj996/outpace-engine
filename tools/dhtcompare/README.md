@@ -3,7 +3,7 @@
 Strict worker input parsing and bounded batch/deadline accounting are implemented.
 All three actual implementations have passed target, silent-node, and
 malformed/uncorrelated/duplicate-response cases inside the offline namespace helper.
-The custom cases exercise ace-swarm's existing numeric-seed seam.
+The custom cases exercise acestream-swarm's existing numeric-seed seam.
 Fixed offline late-response-opportunity and external lookup-cancellation profiles
 are available. Internal cancellation/actor joining, observed late datagram receipt,
 and whole-harness/live qualification remain incomplete.
@@ -49,7 +49,7 @@ No public/network comparison should be inferred from these parser tests.
 Build both ignored-test binaries without executing them:
 
 ```sh
-cargo test -p ace-swarm --lib --offline --locked --no-run
+cargo test -p acestream-swarm --lib --offline --locked --no-run
 cargo test --manifest-path tools/dhtcompare/Cargo.toml --all-features --offline --locked --test real_udp --no-run
 python3.11 -m unittest discover -s tools/dhtcompare -p 'test_*.py'
 ```
@@ -59,7 +59,7 @@ pins. The output directory must not exist and its parent must be private. Run:
 
 ```sh
 python3.11 tools/dhtcompare/qualification.py --offline \
-  --custom /absolute/path/to/ace_swarm-test-binary --custom-sha256 CUSTOM_BUILD_SHA256 \
+  --custom /absolute/path/to/acestream_swarm-test-binary --custom-sha256 CUSTOM_BUILD_SHA256 \
   --upstream /absolute/path/to/real_udp-test-binary --upstream-sha256 UPSTREAM_BUILD_SHA256 \
   --output /private/path/to/new-run
 ```
@@ -125,11 +125,11 @@ and subsequent normal target completion. A zero-test match is a failure.
 
 For the fixed external-cancellation block, pass the `client_mode` executable as
 `--upstream` (instead of `real_udp`) with its own build pin. Keep the custom
-ace-swarm test executable and its current build pin:
+acestream-swarm test executable and its current build pin:
 
 ```sh
 python3.11 tools/dhtcompare/qualification.py --offline --mode lookup-cancellation \
-  --custom /absolute/path/to/ace_swarm-test-binary --custom-sha256 CUSTOM_BUILD_SHA256 \
+  --custom /absolute/path/to/acestream_swarm-test-binary --custom-sha256 CUSTOM_BUILD_SHA256 \
   --upstream /absolute/path/to/client_mode-test-binary --upstream-sha256 CLIENT_MODE_BUILD_SHA256 \
   --output /private/path/to/new-cancellation-run
 ```
@@ -171,12 +171,12 @@ crossing batch; it is not a ranking. No identifiers are retained in these fields
 ## Beyond-budget UDP reply opportunities
 
 The `late-replies` offline profile uses the same `real_udp` upstream binary as
-initial qualification and the custom `ace-swarm` test binary. Build and pin both
+initial qualification and the custom `acestream-swarm` test binary. Build and pin both
 as above, then run:
 
 ```sh
 python3.11 tools/dhtcompare/qualification.py --offline --mode late-replies \
-  --custom /absolute/path/to/ace_swarm-test-binary --custom-sha256 CUSTOM_BUILD_SHA256 \
+  --custom /absolute/path/to/acestream_swarm-test-binary --custom-sha256 CUSTOM_BUILD_SHA256 \
   --upstream /absolute/path/to/real_udp-test-binary --upstream-sha256 UPSTREAM_BUILD_SHA256 \
   --output /private/path/to/new-late-reply-run
 ```
@@ -273,10 +273,10 @@ disagreeing arm as invalid.
 Build release artifacts for every arm, so all of them share the optimization level:
 
 ```sh
-cargo test -p ace-swarm --lib --release --locked --no-run
+cargo test -p acestream-swarm --lib --release --locked --no-run
 cargo build --manifest-path tools/dhtcompare/Cargo.toml --release --features workers --bin dht-worker --locked
 python3.11 tools/dhtcompare/live_qualification.py \
-  --custom /absolute/path/to/ace_swarm-release-test-binary --custom-sha256 CUSTOM_SHA256 \
+  --custom /absolute/path/to/acestream_swarm-release-test-binary --custom-sha256 CUSTOM_SHA256 \
   --upstream /absolute/path/to/release/dht-worker --upstream-sha256 UPSTREAM_SHA256 \
   --output /private/path/to/new-live-qualification
 ```

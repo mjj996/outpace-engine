@@ -23,7 +23,7 @@ startup layers can set, resolved before any variable is parsed (design:
 
 Every layer is reduced to the environment's text form (booleans `true`/`false`, exact-`1`
 switches `1` or unset, lists comma-joined, maps as JSON) and read through
-`ace_swarm::config_env`, so all layers share each variable's parser and the merged result is
+`acestream_swarm::config_env`, so all layers share each variable's parser and the merged result is
 validated once, exactly as the environment alone was. An environment variable, including a
 deprecated alias, hides the file values of its property. With no file, no defaults file and no
 `--set`, nothing is installed and reads are the plain process environment.
@@ -308,6 +308,14 @@ Other environment variables parsed by the daemon include:
   `GET /cast/targets` asks for it and is cached for 60 seconds (`?refresh=1` searches again);
   there is no background discovery. `play` needs an `OUTPACE_BIND` the renderer can reach: a
   loopback bind fails with `409` `loopback_bind`. See the [cast routes](native-api.md#casting).
+- `OUTPACE_ENABLE_TVBUS` - adds the experimental `tvbus` provider, which plays public TVBus
+  channels at `/streams/tvbus/<id>`, default off; strict boolean. It connects to peers
+  over TCP and UDP. Uploading and accepting connections follow the seeding, inbound and seed
+  store settings; each channel uses random ports on the address of `OUTPACE_PEER_LISTEN`,
+  for UDP and, when it accepts connections, TCP. An IPv6 address other than `[::]` leaves only
+  outgoing TCP. Broker requests and peer connections go only to public addresses. With
+  `OUTPACE_PROXY` active they go through it, without UDP or inbound connections, and the proxy resolves broker host names, so only
+  the proxy can restrict where those lead. Private peer mode refuses to start with it on.
 - `OUTPACE_ACE_COMPAT` - enables the supported Ace HTTP subset, default on. Accepts
   exactly `1`, `true`, `0`, or `false`. A present value takes precedence over the legacy
   alias, including `0`/`false`; an empty, malformed, or non-Unicode selected value fails
@@ -442,3 +450,9 @@ ranges retain their content owner until the last range is dropped. This limits
 provider ownership, not RSS or exact socket counts during asynchronous cleanup.
 There is no separate aggregate seed-store byte budget. CLI `outpace play` is
 unaffected.
+
+## Channel lists
+
+`OUTPACE_ENABLE_LISTS` (`lists.enabled`, boolean, default false) enables [persistent channel
+lists](wiki/Channel-Lists.md) and playlist export after restart. Subscriptions fetch public
+HTTP(S) URLs. Private peer mode rejects this setting.

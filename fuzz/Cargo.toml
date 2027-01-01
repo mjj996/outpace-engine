@@ -13,7 +13,7 @@ cargo-fuzz = true
 members = ["."]
 
 [dependencies]
-ace-fuzz = { path = "../crates/ace-fuzz" }
+fuzz-invariants = { path = "../crates/fuzz-invariants" }
 libfuzzer-sys = "0.4"
 
 [[bin]]
@@ -40,6 +40,27 @@ bench = false
 [[bin]]
 name = "media_resync"
 path = "fuzz_targets/media_resync.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tvbus_messages"
+path = "fuzz_targets/tvbus_messages.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tvbus_datagrams"
+path = "fuzz_targets/tvbus_datagrams.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "lists"
+path = "fuzz_targets/lists.rs"
 test = false
 doc = false
 bench = false

@@ -22,9 +22,9 @@ It's a single self-contained, headless binary (or container image) for Linux, ma
 Windows and FreeBSD, with an [Android app](Android-App) for phones and TV boxes. Performance
 and efficiency are core goals: Outpace aims to start quickly, play smoothly and stay light on
 CPU and memory, and the project treats performance regressions as bugs. It never downloads or
-runs the proprietary Ace Stream engine. Ace Stream is the network
-it supports today. Outpace is an independent project, not affiliated with or endorsed by Ace
-Stream.
+runs the proprietary Ace Stream engine. Ace Stream is the main network it supports;
+[TVBus](TVBus) support is experimental and off by default. Outpace is an independent project,
+not affiliated with or endorsed by Ace Stream.
 
 New here? Start with the [FAQ](FAQ) or [Getting Started](Getting-Started).
 
@@ -51,6 +51,7 @@ content streamed, broadcast, or shared using Outpace.
   for players that only handle AAC.
 - **Takes part in the swarm.** By default it uploads to other peers and accepts inbound peer
   connections, as the original engine does. You can turn this off for a download-only node.
+- **[Channel lists and M3U export](Channel-Lists).** Import your own lists and serve a combined playlist to IPTV clients.
 - **Broadcasts.** You can publish your own MPEG-TS feed into a new signed swarm over HTTP, RTMP,
   an HTTP pull source or (in builds that include it) encrypted SRT.
 - **Replaces the engine for most clients.** An optional compatibility layer serves the common
@@ -59,10 +60,10 @@ content streamed, broadcast, or shared using Outpace.
 ## What Outpace is not
 
 - It does **not** play premium, encrypted or protected content. That is a permanent non-goal.
-- It is **not** a full clone of the closed engine. There are no accounts, subscriptions, EPG or
+- It is **not** a full clone of the closed engine. There are no accounts, paid subscriptions, EPG or
   general channel catalogues. The compatibility API is a documented subset.
-- The engine itself stays headless. A separate web [Dashboard](Dashboard), outpace-dash, is
-  under construction as its own container.
+- The engine itself stays headless. The web [Dashboard](Dashboard), outpace-dash, is a separate
+  container that talks to it.
 - [Stream-name search](Stream-Search) is a separate, default-off external services adapter.
   It needs no operator API key and uses external HTTP services; it does
   not bundle a UI or catalog.
@@ -98,7 +99,7 @@ content streamed, broadcast, or shared using Outpace.
 | Replace an existing AceStream engine | [Migrating from AceStream Engine](Migrating-from-AceStream-Engine) |
 | Keep sources warm and monitor the daemon | [Support Sources and Operations](Support-Sources-and-Operations) |
 | Follow streams and peers live from your own tool | [Event Feed](Event-Feed) |
-| Monitor and manage engines from a browser (upcoming) | [Dashboard](Dashboard) |
+| Monitor and manage engines from a browser | [Dashboard](Dashboard) |
 | Fix a problem or read the logs | [Troubleshooting](Troubleshooting) |
 | Check what version has which feature | [Releases and Versions](Releases-and-Versions) |
 | Run it on an Android phone, tablet or TV box | [Android App](Android-App) |
@@ -107,7 +108,7 @@ content streamed, broadcast, or shared using Outpace.
 
 ## Release availability
 
-This wiki describes the current stable release, **v1.7.0**. Outpace 1.0.0 was the first
+This wiki describes the current stable release, **v1.8.0**. Outpace 1.0.0 was the first
 stable release. Optional SRT ingest requires a feature build. See the
 [Configuration](Configuration) reference for setting availability and
 [Releases and Versions](Releases-and-Versions) for changes in each release.

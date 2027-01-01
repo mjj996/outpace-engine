@@ -18,7 +18,8 @@ works with Ace Stream content ids and `acestream://` links. It can also serve th
 engine HTTP routes that existing apps call, through a compatibility mode that is on by default.
 
 It isn't a full clone. It doesn't play premium or encrypted content, and it has no accounts or
-EPG. A web [Dashboard](Dashboard) is under construction as a separate container. [Optional stream-name search](Stream-Search) requires a separate services opt-in.
+EPG. A web [Dashboard](Dashboard) runs as a separate container.
+[Optional stream-name search](Stream-Search) requires a separate services opt-in.
 It needs no operator API key. See
 [what's different](Migrating-from-AceStream-Engine#whats-different).
 
@@ -61,7 +62,7 @@ can also control an Outpace engine running elsewhere on your network. For a tele
 
 ```bash
 docker run -d --name outpace -p 127.0.0.1:6878:6878 -p 8621:8621/tcp \
-  -v outpace-data:/var/lib/outpace ghcr.io/outpace-stream/outpace-engine:1.7.0
+  -v outpace-data:/var/lib/outpace ghcr.io/outpace-stream/outpace-engine:1.8.0
 ```
 
 The image is multi-arch (amd64, arm64, arm/v7). For a production setup with Docker Compose, a
@@ -81,7 +82,7 @@ Use the id of a current public stream. Add `.m3u8` to the URL for HLS. From a te
 
 ## How do I use Outpace with Jellyfin, Dispatcharr or other IPTV tools?
 
-Put the native stream URL in your M3U playlist, one entry per channel:
+Use the [generated M3U playlist](Channel-Lists) or put one native stream URL per channel in your own file.
 
 ```text
 #EXTM3U
@@ -128,8 +129,8 @@ No. Only public, unencrypted content is supported, and that won't change.
 ## What are the main differences and limitations compared with the official engine?
 
 - **Content:** only public, unencrypted streams.
-- **No application features:** no accounts, subscriptions, remote control, channel lists or
-  EPG. The engine is headless; a separate web [Dashboard](Dashboard) is under construction.
+- The engine supports [user-supplied channel lists](Channel-Lists). There are no accounts,
+  paid subscriptions, remote control or EPG. The web [Dashboard](Dashboard) runs separately.
 - **Search is separate:** [service-backed name search](Stream-Search) needs a default-off opt-in
   and uses external plain HTTP services. No operator API key is required; HTTP compatibility
   alone does not enable it.

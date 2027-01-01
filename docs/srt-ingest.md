@@ -16,7 +16,7 @@ matching development headers. Cross-compiling this feature is not qualified; the
 build rejects it. Default builds, including the existing ARMv7 build, are unchanged.
 
 ```bash
-cargo build --release -p ace-engine --bin outpace --features srt --locked
+cargo build --release -p engine --bin outpace --features srt --locked
 ```
 
 The small private C shim uses the installed reference-library headers. Rust owns

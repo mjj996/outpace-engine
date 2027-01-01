@@ -72,6 +72,8 @@ These fail startup in private mode, because they would widen the network:
   including `file://` bundles. Imported [bundles](Resolvers#bundles) are simply not used.
 - (from v1.5.0) `OUTPACE_RESOLVER_BIND` (a [relay](Resolvers#running-a-relay) answers from the
   catalog and resolvers, which private mode never asks)
+- `OUTPACE_ENABLE_LISTS=1` ([channel lists](Channel-Lists) can fetch public URLs)
+- (from v1.8.0) `OUTPACE_ENABLE_TVBUS=1` ([TVBus](TVBus) contacts brokers and peers outside the allowlist)
 
 Leave `OUTPACE_TRACKERS` unset. The two boolean settings may be unset or `0`. Extra `OUTPACE_ACE_PEERS` or `--peer` entries must be in
 the allowlist.

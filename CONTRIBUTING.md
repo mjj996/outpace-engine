@@ -72,7 +72,7 @@ and a C toolchain.
 git clone https://github.com/outpace-stream/outpace-engine.git outpace
 cd outpace
 git config core.hooksPath .githooks   # enable the identifier-hygiene pre-commit hook
-cargo build --locked -p ace-engine --bin outpace
+cargo build --locked -p engine --bin outpace
 ```
 
 [Development notes](docs/development.md) cover the project docs, live-network testing and how
@@ -86,7 +86,7 @@ AI coding agent, since it's written for both people and agents.
 2. **Branch** from `main` using one of these prefixes: `feat/`, `fix/`, `docs/`, `test/` or
    `chore/`, for example `fix/hls-endlist-on-eof`.
 3. **Commit** with [Conventional Commits](https://www.conventionalcommits.org/) subjects scoped to
-   the crate or area, for example `fix(ace-swarm): correlate dht responses` or
+   the crate or area, for example `fix(acestream-swarm): correlate dht responses` or
    `docs(wiki): explain port mapping`.
 4. **Keep the PR focused** on one change, and keep the branch up to date with `main` by merging
    it in.
@@ -118,8 +118,11 @@ build can rewrite `Cargo.lock`. Revert that before committing unless you changed
     `[dht]` or `[hls]`.
   - Use plain `eprintln!` only for output a person reads live, such as the startup banner and
     `outpace play` progress.
-  - The library crates (`ace-wire`, `ace-tracker`, `ace-peer`, `ace-media`) return errors
-    instead of logging.
+  - The library crates (`acestream-wire`, `acestream-tracker`, `acestream-peer`, `media`,
+    `tvbus`) return errors instead of logging.
+- **Crate names:** a network's crates start with the network's name (`acestream-*`, `tvbus`), and
+  every other crate is shared and has a plain name. A shared library crate never depends on a
+  network's crate. Set `publish = false` on new crates.
 - **Exposed defaults:** be explicit in the PR when you change bind addresses, the peer listener,
   seeding, inbound serving, port mapping or cache paths.
 
@@ -147,11 +150,11 @@ not finished, even if it's otherwise correct.
 - The bounded synthetic benchmarks are `#[ignore]`d tests that run in release mode, for example:
 
   ```bash
-  cargo test --release --locked -p ace-wire live_chunk_inspection_measurement -- --ignored --nocapture
+  cargo test --release --locked -p acestream-wire live_chunk_inspection_measurement -- --ignored --nocapture
   ```
 
-  The others are `receive_buffer_measurement` in `ace-peer` and `shared_serving_measurement` in
-  `ace-swarm`. For memory over real playback use [`tools/memsoak/`](tools/memsoak/), and for
+  The others are `receive_buffer_measurement` in `acestream-peer` and `shared_serving_measurement` in
+  `acestream-swarm`. For memory over real playback use [`tools/memsoak/`](tools/memsoak/), and for
   comparisons with the original engine use [`tools/abcompare/`](tools/abcompare/).
 - Keep buffers, caches and channels bounded, avoid per-chunk allocations and copies, and weigh
   the cost of any new dependency or background task.

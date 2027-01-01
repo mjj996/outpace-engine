@@ -1,5 +1,8 @@
 # Kodi
 
+For an automatically updated M3U source, enable [channel lists](Channel-Lists) and use
+`http://outpace:6878/playlist.m3u` with a reachable engine address.
+
 Kodi can play Outpace streams three ways:
 
 | Way | Works? |

@@ -10,7 +10,7 @@ not claim full engine or application parity. Native VOD is a separate `/vod` sur
 The gate is **on by default** (it was off up to 1.2.1). Disable it on the serving daemon:
 
 ```bash
-OUTPACE_ACE_COMPAT=0 cargo run -p ace-engine --bin outpace -- serve
+OUTPACE_ACE_COMPAT=0 cargo run -p engine --bin outpace -- serve
 ```
 
 The selected value accepts exactly

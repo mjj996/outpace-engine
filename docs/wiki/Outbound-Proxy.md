@@ -54,6 +54,7 @@ Setting `OUTPACE_PROXY` alone does nothing: the mode stays `off` and the log say
 | Catalog lookups (content id to descriptor) | SOCKS5 `CONNECT`. Host names are resolved by the proxy, not locally. |
 | AceStream search requests ([Stream Search](Stream-Search)) | SOCKS5 `CONNECT`, host names resolved by the proxy. |
 | (from v1.5.0) Requests to your [resolvers](Resolvers) | SOCKS5 `CONNECT`, host names resolved by the proxy. A resolver on `localhost` or a loopback address is reached directly. |
+| (from v1.8.0) [TVBus](TVBus) broker requests and peers | SOCKS5 `CONNECT`, broker names resolved by the proxy. Peers over TCP only: UDP and inbound connections are off. With `fallback`, a TVBus start never triggers the switch. |
 | UDP trackers | SOCKS5 `UDP ASSOCIATE`, announcing port `0`. If the proxy refuses that command, UDP trackers are turned off for the rest of the process and never sent directly. Tracker host names are still resolved locally. |
 | DHT | Off. It is never sent directly while the proxy is active. |
 | Inbound peers and port mapping | See below. |

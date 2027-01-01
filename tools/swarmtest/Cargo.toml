@@ -11,8 +11,8 @@ name = "swarmtest"
 path = "src/main.rs"
 
 [dependencies]
-ace-wire = { path = "../../crates/ace-wire" }
-ace-tracker = { path = "../../crates/ace-tracker" }
+acestream-wire = { path = "../../crates/acestream-wire" }
+acestream-tracker = { path = "../../crates/acestream-tracker" }
 tokio = { version = "1", features = ["full"] }
 clap = { version = "4", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
@@ -20,7 +20,7 @@ serde_json = "1"
 serde_yaml = "0.9"
 anyhow = "1"
 reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "stream", "json"] }
-# Use the same portable TLS provider as ace-swarm.
+# Use the same portable TLS provider as acestream-swarm.
 rustls = { version = "0.23", default-features = false, features = ["ring"] }
 webpki-root-certs = "1"
 sha2 = "0.11"

@@ -115,7 +115,7 @@ Consequently this inventory does not claim full application replacement.
 ## Local coverage and remaining boundaries
 
 Tests are offline router/fixture tests, not executions of the third-party applications.
-The HTTP tests live in `crates/ace-engine/src/http/tests/`.
+The HTTP tests live in `crates/engine/src/http/tests/`.
 
 | Required operation | Local coverage | Boundary |
 | --- | --- | --- |

@@ -58,7 +58,7 @@ jobs:
       # multiply build time for a compile-and-smoke check. dist only adds LTO, codegen-units
       # and strip on top of release, so this still builds and runs the same code.
       - name: Build release binary
-        run: cargo build --locked --release -p ace-engine --bin outpace --target "$TARGET"
+        run: cargo build --locked --release -p engine --bin outpace --target "$TARGET"
 
       - name: Start emulated daemon and check health
         shell: bash

@@ -4,11 +4,11 @@
 //! swarm peers announce to the harness's in-process tracker instead of the public
 //! ones, WITHOUT disturbing any other field. Because the swarm infohash is computed
 //! over a fixed subset of fields (name, authmethod, pubkey, piece_length,
-//! chunk_length, bitrate — see [`ace_wire::infohash`]) that EXCLUDES `trackers`, a
+//! chunk_length, bitrate — see [`acestream_wire::infohash`]) that EXCLUDES `trackers`, a
 //! patched descriptor keeps the same infohash and therefore the same swarm.
 
-use ace_wire::bencode::Bencode;
-use ace_wire::transport::{decode_transport, encode_transport};
+use acestream_wire::bencode::Bencode;
+use acestream_wire::transport::{decode_transport, encode_transport};
 use anyhow::{anyhow, bail, Result};
 
 /// Replace only the `trackers` field of a transport descriptor and re-encode it.
@@ -38,7 +38,7 @@ pub fn patch_trackers(descriptor_bytes: &[u8], new_trackers: &[String]) -> Resul
 
 /// Compute the Acestream swarm infohash (lowercase hex) of a transport descriptor.
 pub fn infohash_of(descriptor_bytes: &[u8]) -> Result<String> {
-    let hash = ace_wire::infohash::try_infohash_of_transport(descriptor_bytes)
+    let hash = acestream_wire::infohash::try_infohash_of_transport(descriptor_bytes)
         .map_err(|e| anyhow!("computing swarm infohash: {e:?}"))?;
     Ok(hex::encode(hash))
 }

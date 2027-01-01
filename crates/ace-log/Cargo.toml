@@ -1,8 +1,0 @@
-[package]
-name = "ace-log"
-version.workspace = true
-edition = "2021"
-license.workspace = true
-repository.workspace = true
-
-[dependencies]

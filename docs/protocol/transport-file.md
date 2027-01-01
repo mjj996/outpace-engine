@@ -23,7 +23,7 @@ descriptor = bencode_parse(plaintext)          # a single dict
   (`core/src/Crypto.pyx`: `m2_AES_decrypt`/`block_decrypt`). The same pair decrypts
   all transports → they are effectively protocol constants required for interop.
   Captured value lives git-ignored at `re/captures/transport_keys.txt` (not committed
-  as raw bytes); it must be embedded in `ace-wire`'s transport decoder to interoperate.
+  as raw bytes); it must be embedded in `acestream-wire`'s transport decoder to interoperate.
 - Validated: decoding both committed vectors yields well-formed bencode with valid
   PKCS#7 padding and sensible fields (below).
 
@@ -278,7 +278,7 @@ The offline stock sessions yielded no media bytes. Byte-range and playback inter
 catalog lookups, and original-engine multi-file disk envelopes remain unverified.
 
 ## Implementation note
-`ace-wire` can: (1) compute the official descriptor-derived swarm infohash and the
+`acestream-wire` can: (1) compute the official descriptor-derived swarm infohash and the
 separate raw transport-file hash; (2) **decode the descriptor**
 via AES-128-CBC(fixed key/IV) → PKCS#7 → bencode, exposing `piece_length`,
 `chunk_length`, `trackers`, `pubkey`, and (VOD) `pieces`. The AES key/IV must be

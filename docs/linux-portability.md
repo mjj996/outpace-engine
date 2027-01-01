@@ -74,7 +74,7 @@ test -z "$(git status --porcelain)"
 rustup target add aarch64-unknown-linux-musl
 CC_aarch64_unknown_linux_musl=musl-gcc \
 CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=musl-gcc \
-  cargo build --locked --profile dist -p ace-engine --bin outpace \
+  cargo build --locked --profile dist -p engine --bin outpace \
   --target aarch64-unknown-linux-musl
 
 MUSL_BINARY=target/aarch64-unknown-linux-musl/dist/outpace

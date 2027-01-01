@@ -24,13 +24,13 @@ RUN rustup show
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
 # tools/ is copied so Cargo can resolve every workspace member's manifest; the
-# `-p ace-engine` build below still only compiles the engine, not the tools.
+# `-p engine` build below still only compiles the engine, not the tools.
 COPY tools ./tools
 
 # The assignment fails the step when the script fails; a bare `$(...)` in the cargo
 # command would expand to nothing and silently build with the system allocator.
 RUN features="$(sh tools/release/allocator-features.sh)" \
-    && cargo build --locked --release -p ace-engine --bin outpace $features
+    && cargo build --locked --release -p engine --bin outpace $features
 
 FROM debian:bookworm-slim AS runtime
 

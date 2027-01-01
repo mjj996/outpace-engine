@@ -37,7 +37,7 @@ ARM_RESERVE = 30
 POSTFLIGHT_RESERVE = 7
 DNS_SECONDS = 10
 ORDER = ('custom', 'mainline', 'n0')
-# Mirrors ace-swarm's production DHT bootstrap list; a test keeps them identical.
+# Mirrors acestream-swarm's production DHT bootstrap list; a test keeps them identical.
 BOOTSTRAP = ('router.bittorrent.com:6881', 'router.utorrent.com:6881',
              'dht.transmissionbt.com:6881', 'dht.libtorrent.org:25401')
 HTTP_CAP = 65536

@@ -16,7 +16,7 @@ bind-mounted so every name resolves to the mock, and an nft rule redirects catal
    calls `get_content_id`, which triggers `checktorrent` and then `puttorrent`.
 
 ```bash
-cargo build --release -p ace-engine --bin outpace
+cargo build --release -p engine --bin outpace
 python3.10 -m venv /tmp/acevenv && /tmp/acevenv/bin/pip install -r <engine>/requirements.txt
 PY310=<cpython-3.10 prefix> VENV=/tmp/acevenv \
 CAP_TRANSPORT=tests/vectors/transport/synthetic-live-512k.bin \

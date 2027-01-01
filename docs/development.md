@@ -21,8 +21,11 @@ GitHub [milestones](https://github.com/outpace-stream/outpace-engine/milestones)
 The live byte path is built and proven against real public swarms:
 
 - protocol recovery and interop vectors are in place;
-- the `ace-wire`, `ace-tracker`, `ace-peer`, `ace-swarm`, `ace-media`, and
-  `ace-engine` crates are in the workspace;
+- the `acestream-wire`, `acestream-tracker`, `acestream-peer`, `acestream-swarm`, `media`, and
+  `engine` crates are in the workspace. The `acestream-*` crates implement the AceStream
+  network; plain names are shared code;
+- the `tvbus` crate plays public TVBus channels over TCP and UDP, behind the opt-in `tvbus`
+  network ([#877](https://github.com/outpace-stream/outpace-engine/issues/877));
 - the daemon can discover peers, connect, download live media, and serve it over
   the native API;
 - reciprocal upload, inbound seeding plumbing, signed broadcast origination,
@@ -32,7 +35,7 @@ The live byte path is built and proven against real public swarms:
   and a suitable network.
 
 The single production Rust live entrypoint is
-`ace_swarm::live_session::follow_live(LiveSessionInputs)`. It emits authenticated
+`acestream_swarm::live_session::follow_live(LiveSessionInputs)`. It emits authenticated
 media as `LiveOutput { bytes, discontinuity }` and reconnects until the consumer
 drops. Pre-1.0 Rust compatibility break (#193): `driver::download_from_peer`,
 `driver::DownloadParams`, `live::LiveSession`, `live::LiveConfig`, and

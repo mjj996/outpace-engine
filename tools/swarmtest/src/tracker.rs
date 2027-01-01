@@ -1,7 +1,7 @@
 //! In-process BEP-15 UDP tracker for interop swarms.
 //!
 //! A tokio task bound to a configurable `SocketAddr` (default `0.0.0.0:7001`) that
-//! speaks the BEP-15 UDP tracker protocol using the shared [`ace_tracker::codec`]
+//! speaks the BEP-15 UDP tracker protocol using the shared [`acestream_tracker::codec`]
 //! server functions. It:
 //!
 //! * answers `connect` by issuing a random connection id (clients expect one), but
@@ -20,7 +20,7 @@ use std::net::{SocketAddr, SocketAddrV4};
 use std::sync::{Arc, Mutex};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use ace_tracker::codec::{
+use acestream_tracker::codec::{
     build_announce_response, build_connect_response, parse_announce_request, parse_connect_request,
     AnnounceEvent,
 };
@@ -227,7 +227,7 @@ fn handle_datagram(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ace_tracker::codec::{
+    use acestream_tracker::codec::{
         build_announce_request, build_connect_request, parse_announce_response,
         parse_connect_response, TransferState,
     };

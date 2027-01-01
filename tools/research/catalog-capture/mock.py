@@ -18,7 +18,7 @@ TRANSPORT = sys.argv[2] if len(sys.argv) > 2 else None
 PLACEHOLDER = "0123456789abcdef0123456789abcdef01234567"
 import hashlib, re
 from urllib.parse import urlparse, parse_qs
-_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../crates/ace-swarm/src/resolve.rs")).read()
+_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../crates/acestream-swarm/src/resolve.rs")).read()
 _lit = re.search(r'const CATALOG_RESPONSE_KEY: &\[u8\] = b"((?:[^"\\]|\\.)*)";', _src).group(1)
 RESPONSE_KEY = _lit.replace("\\\\", "\x00").replace('\\"', '"').replace("\x00", "\\").encode("latin1")
 CHECK_MODE = os.environ.get("CHECK_MODE", "empty")

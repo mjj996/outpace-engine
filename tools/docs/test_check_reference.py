@@ -50,9 +50,9 @@ class Tree:
         self.write("docs/configuration.md", CONFIG)
         self.write("docs/native-api.md", "| `GET /healthz` | ok |\n| `GET /things/<id>/status` |\n")
         self.write("docs/protocol/compat-matrix.md", "`GET /ace/getstream`\n")
-        self.write("crates/ace-engine/src/http.rs", ROUTER)
+        self.write("crates/engine/src/http.rs", ROUTER)
         self.write(
-            "crates/ace-engine/src/runtime.rs",
+            "crates/engine/src/runtime.rs",
             'fn f() { std::env::var("OUTPACE_BIND"); std::env::var("OUTPACE_FFMPEG_PATH"); }\n',
         )
 
@@ -195,17 +195,17 @@ class CheckTests(unittest.TestCase):
 
     def test_undocumented_env_var_fails(self):
         self.tree.write(
-            "crates/ace-swarm/src/seed.rs", 'fn f() { std::env::var_os("OUTPACE_NEW_KNOB"); }\n'
+            "crates/acestream-swarm/src/seed.rs", 'fn f() { std::env::var_os("OUTPACE_NEW_KNOB"); }\n'
         )
         errors = cr.check(self.tree.root)
         self.assertEqual(len(errors), 1)
         self.assertIn("OUTPACE_NEW_KNOB", errors[0])
-        self.assertIn("crates/ace-swarm/src/seed.rs", errors[0])
+        self.assertIn("crates/acestream-swarm/src/seed.rs", errors[0])
 
     def test_env_vars_in_tests_and_allowlist_are_ignored(self):
-        self.tree.write("crates/ace-engine/src/x/tests.rs", '"OUTPACE_ONLY_IN_TESTS"\n')
-        self.tree.write("crates/ace-engine/tests/it.rs", '"OUTPACE_ONLY_IN_IT"\n')
-        self.tree.write("crates/ace-engine/src/y.rs", 'const T: &str = "OUTPACE_TEST_HOOK";\n')
+        self.tree.write("crates/engine/src/x/tests.rs", '"OUTPACE_ONLY_IN_TESTS"\n')
+        self.tree.write("crates/engine/tests/it.rs", '"OUTPACE_ONLY_IN_IT"\n')
+        self.tree.write("crates/engine/src/y.rs", 'const T: &str = "OUTPACE_TEST_HOOK";\n')
         self.assertEqual(cr.check(self.tree.root), [])
 
     def test_delegated_page_counts_only_while_linked(self):
@@ -217,7 +217,7 @@ class CheckTests(unittest.TestCase):
 
     def test_undocumented_route_fails(self):
         self.tree.write(
-            "crates/ace-engine/src/http/extra.rs",
+            "crates/engine/src/http/extra.rs",
             'fn r() -> Router { Router::new().route("/debug/new", get(x)) }\n',
         )
         errors = cr.check(self.tree.root)

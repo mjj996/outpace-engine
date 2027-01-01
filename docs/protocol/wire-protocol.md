@@ -82,9 +82,9 @@ mi={distance_from_source, down_rate, download_window…}   # live-streaming metr
 ```
 `ut_metadata` (BEP-9) fetches the transport metadata from peers. The `mi` sub-dict
 and other Acestream keys drive live piece selection (live source distance, rates).
-Exact live-extension message semantics: OPEN (Phase-1 `ace-peer` work).
+Exact live-extension message semantics: OPEN (Phase-1 `acestream-peer` work).
 
-## 4. Minimal client recipe (for the interop spike / `ace-peer`)
+## 4. Minimal client recipe (for the interop spike / `acestream-peer`)
 1. Choose the swarm key. For known live content ids, the content id can be used directly;
    if a descriptor is needed, resolve `cid:<content_id>` via the metadata path.
 2. Get peers (UDP tracker announce and/or DHT) for the chosen key.

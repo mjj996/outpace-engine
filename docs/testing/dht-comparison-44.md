@@ -24,7 +24,7 @@ and the limits of what was measured.
 
 | Candidate | Version | How it runs a lookup |
 |---|---|---|
-| custom | `ace-swarm` `dht.rs` | One tokio task and one UDP socket per lookup, discarded afterwards |
+| custom | `acestream-swarm` `dht.rs` | One tokio task and one UDP socket per lookup, discarded afterwards |
 | `mainline` | 8.0.1 | Persistent node on its own OS thread, reached over unbounded `flume` channels; async API is a facade |
 | `n0-mainline` | 0.6.0 | Persistent node whose actor is `tokio::spawn`ed on the caller's runtime |
 

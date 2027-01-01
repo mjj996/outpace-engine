@@ -6,7 +6,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/service-managers.yml
-      - crates/ace-engine/**
+      - crates/engine/**
       - Cargo.toml
       - Cargo.lock
       - packaging/macos/**
@@ -36,13 +36,13 @@ jobs:
           build-warnings: ""
 
       - name: Clippy (Windows)
-        run: cargo clippy --locked -p ace-engine --all-targets -- -D warnings
+        run: cargo clippy --locked -p engine --all-targets -- -D warnings
 
       - name: Unit tests (Windows service)
-        run: cargo test --locked -p ace-engine --lib win_
+        run: cargo test --locked -p engine --lib win_
 
       - name: Build release binary
-        run: cargo build --locked --release -p ace-engine --bin outpace
+        run: cargo build --locked --release -p engine --bin outpace
 
       # Runners are elevated, as `outpace service install` requires.
       - name: Install, start, probe, stop and uninstall the service
@@ -207,7 +207,7 @@ jobs:
           build-warnings: ""
 
       - name: Build release binary
-        run: cargo build --locked --release -p ace-engine --bin outpace $(sh tools/release/allocator-features.sh)
+        run: cargo build --locked --release -p engine --bin outpace $(sh tools/release/allocator-features.sh)
 
       - name: Install, probe and uninstall the LaunchAgent
         run: |

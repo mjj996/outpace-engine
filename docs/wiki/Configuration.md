@@ -70,6 +70,7 @@ These settings decide what the daemon exposes to the network. Change them delibe
 | `OUTPACE_ENABLE_SEEDING`<br>`peer.seeding.enabled` | `true` | Upload to peers you connect to. |
 | `OUTPACE_ENABLE_PORT_MAPPING`<br>`peer.port_mapping.enabled` | `false` | Ask your router (UPnP/NAT-PMP) to open the peer port. |
 | `OUTPACE_ENABLE_CAST`<br>`cast.enabled` | `false` | Add `/cast/*` routes on `OUTPACE_BIND` that discover LAN renderers on request and start or stop playback on them. |
+| `OUTPACE_ENABLE_TVBUS`<br>`tvbus.enabled` | `false` | (from v1.8.0) Contact the brokers and peers of the [TVBus](TVBus) channels you play. While one plays, use one or two random UDP ports and, with inbound serving and seeding on, one TCP port, on the address of `OUTPACE_PEER_LISTEN`. |
 | `OUTPACE_ALLOWED_HOSTS`<br>`http.allowed_hosts` | unset | Extra `Host` names the HTTP API answers. Other public DNS names get `403`. See [Allowed host names](#allowed-host-names). |
 | `OUTPACE_MEDIA_CORS_ORIGINS`<br>`http.media_cors_origins` | unset (off) | Lets pages from the listed origins read media (HLS, TS, VOD) cross-origin. Never JSON or control routes. See [Media CORS for direct video](#media-cors-for-direct-video). |
 | `OUTPACE_DATA_DIR`<br>`engine.data_dir` | platform data dir + `outpace` | Node identity, broadcast signing keys and the key-name seed. |
@@ -110,7 +111,7 @@ The **Avail.** column shows where each setting is available:
 
 - **all**: every release, v1.0.0 and later. Earlier 0.x tags were development builds and
   aren't supported; see [Releases and Versions](Releases-and-Versions).
-- **1.1.0**, **1.2.0**, **1.3.0**, **1.4.0**, **1.5.0**, **1.6.0**: that release and later, also in
+- **1.1.0**, **1.2.0**, **1.3.0**, **1.4.0**, **1.5.0**, **1.6.0**, **1.8.0**: that release and later, also in
   `edge` and builds from `main`. Earlier releases ignore these variables.
 - **srt build**: v1.0.0 and later, only in binaries built with the `srt` feature.
 - **edge**: current `main` and the `edge` image, not yet in a numbered release.
@@ -324,6 +325,18 @@ Off by default. See [Timeshift](Timeshift).
 | Setting | Default | Accepted values | Avail. | Notes |
 | --- | --- | --- | --- | --- |
 | `OUTPACE_ENABLE_CAST`<br>`cast.enabled` | `false` | boolean | 1.2.0 | `1` or `true` adds the `/cast/*` routes for DLNA/UPnP media renderers. Discovery runs only when `GET /cast/targets` is called, and its result is cached for 60 seconds. `OUTPACE_BIND` must be reachable from the renderer. See [Casting](Casting). |
+
+## Channel lists
+
+| Setting | Default | Accepted values | Avail. | Notes |
+| --- | --- | --- | --- | --- |
+| `OUTPACE_ENABLE_LISTS`<br>`lists.enabled` | `false` | boolean | main | Enable [channel lists](Channel-Lists), public HTTP(S) subscriptions and M3U exports. Incompatible with private peer mode. |
+
+## TVBus
+
+| Setting | Default | Accepted values | Avail. | Notes |
+| --- | --- | --- | --- | --- |
+| `OUTPACE_ENABLE_TVBUS`<br>`tvbus.enabled` | `false` | boolean | 1.8.0 | Experimental. Play public TVBus channels at `/streams/tvbus/<id>`. Outpace then contacts the brokers and peers of the channels you play, over TCP and UDP. The [seeding settings](TVBus#peers-and-uploading) apply. Fails startup in private peer mode. See [TVBus](TVBus). |
 
 ## Broadcasting and ingest
 
@@ -662,6 +675,7 @@ The repository's `compose.yml` also reads these. They configure Compose, not the
 Compose only passes a fixed list of daemon settings from `.env` into the container:
 `OUTPACE_BROADCAST_SOURCES`, `OUTPACE_ALLOW_NON_GLOBAL_BROADCAST_SOURCE`,
 `OUTPACE_ENABLE_INBOUND`, `OUTPACE_ENABLE_SEEDING`, `OUTPACE_ENABLE_PORT_MAPPING`,
+`OUTPACE_ENABLE_LISTS`,
 `OUTPACE_CACHE_TYPE`, `OUTPACE_CACHE_DIR`, `OUTPACE_SEED_STORE_BYTES`, `OUTPACE_ACE_COMPAT`,
 `OUTPACE_COMPAT_ACESTREAM_SERVICES`, `OUTPACE_ALLOWED_HOSTS`, `OUTPACE_HOST_CHECK` and
 `OUTPACE_MEDIA_CORS_ORIGINS`.

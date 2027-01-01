@@ -522,10 +522,10 @@ class LauncherIdentityTests(unittest.TestCase):
 class ConsistencyTests(unittest.TestCase):
     ROOT = Path(__file__).resolve().parents[2]
     TOOL_GATE = Path(__file__).resolve().parent / 'src/worker/live_isolation.rs'
-    CUSTOM_GATE = ROOT / 'crates/ace-swarm/src/dht/comparison/worker_live_isolation.rs'
+    CUSTOM_GATE = ROOT / 'crates/acestream-swarm/src/dht/comparison/worker_live_isolation.rs'
 
     def test_bootstrap_matches_production_list(self):
-        source = (self.ROOT / 'crates/ace-swarm/src/dht.rs').read_text()
+        source = (self.ROOT / 'crates/acestream-swarm/src/dht.rs').read_text()
         block = re.search(r'const BOOTSTRAP: &\[&str\] = &\[(.*?)\];', source, re.S).group(1)
         self.assertEqual(tuple(re.findall(r'"([^"]+)"', block)), live_block.BOOTSTRAP)
 

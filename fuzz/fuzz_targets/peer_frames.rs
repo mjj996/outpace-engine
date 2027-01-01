@@ -1,2 +1,2 @@
 #![no_main]
-libfuzzer_sys::fuzz_target!(|data: &[u8]| ace_fuzz::peer_frames(data));
+libfuzzer_sys::fuzz_target!(|data: &[u8]| fuzz_invariants::peer_frames(data));

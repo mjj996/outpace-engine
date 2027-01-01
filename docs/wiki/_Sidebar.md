@@ -15,11 +15,13 @@
 
 - [Playing Streams](Playing-Streams)
 - [Casting](Casting)
+- [Channel lists and M3U export](Channel-Lists)
 - [Stream Search](Stream-Search)
 - [Resolvers](Resolvers)
 - [HLS Output](HLS-Output)
 - [Timeshift](Timeshift)
 - [Managed HLS Origins](Managed-HLS-Origins)
+- [TVBus](TVBus)
 
 **Integrations**
 

@@ -1,5 +1,8 @@
 # Dispatcharr
 
+For an automatically updated M3U source, enable [channel lists](Channel-Lists) and use
+`http://outpace:6878/playlist.m3u` with a reachable engine address.
+
 [Dispatcharr](https://github.com/Dispatcharr/Dispatcharr) manages IPTV streams and channels and
 proxies them to players and media servers. Outpace URLs go into it as ordinary HTTP streams,
 from an M3U playlist or entered by hand. Dispatcharr then serves them from its own proxy and its

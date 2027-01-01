@@ -1,11 +1,11 @@
 #!/bin/sh
 # Print the Cargo arguments that select the shipped global allocator for a target, for example:
 #
-#   cargo build --release -p ace-engine --bin outpace --target "$TARGET" \
+#   cargo build --release -p engine --bin outpace --target "$TARGET" \
 #     $(sh tools/release/allocator-features.sh "$TARGET")
 #
 # With no argument it describes the host. Outpace builds use Rust's system allocator unless an
-# `allocator-*` feature is enabled (crates/ace-engine/src/main.rs); this is the one place that
+# `allocator-*` feature is enabled (crates/engine/src/main.rs); this is the one place that
 # decides which allocator each shipped binary links:
 #
 # - jemalloc on 64-bit targets other than MSVC and Android, where it links and its purge

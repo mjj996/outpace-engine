@@ -12,7 +12,7 @@ the scripts nor any shell helper may read the registry. Ignore trailing whitespa
 and comments when copying. No content id, infohash or stream name belongs in code,
 documentation, issues, commit messages or PRs.
 
-Build the candidate (`cargo build --release -p ace-engine --bin outpace`) and have
+Build the candidate (`cargo build --release -p engine --bin outpace`) and have
 `swarmtest-engine:latest` available; its image recipe is
 [`../swarmtest/assets/engine.Dockerfile`](../swarmtest/assets/engine.Dockerfile),
 using the official 3.2.11 engine. With cid9 supplied in `ACE_CONTENT_ID`, one command

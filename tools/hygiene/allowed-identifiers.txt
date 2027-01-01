@@ -10,14 +10,14 @@
 
 # --- Synthetic transport-fixture digests (tests/vectors/transport-0{1,2}.bin) ---
 # The committed fixtures are synthetic; these are their real derived digests, so
-# the assertions in crates/ace-wire/tests/vectors.rs stay meaningful.
+# the assertions in crates/acestream-wire/tests/vectors.rs stay meaningful.
 50e93529d3eb46a50506b14464185a15292d6e47  synthetic transport-01 infohash
 34df422b80a4bd94ac1e51be9ede60364ec7a7dd  synthetic transport-01 transport_file_hash
 3fe25f036fa7d30550a2c0e566a6c1005ac86906  synthetic transport-01 SHA1(pubkey)
 685edf209ccfdf88977c0d317e1407baca486067  synthetic transport-02 infohash
 ed2c05b3b022e9cc7b7c1ca46d20f10839dc4108  synthetic transport-02 transport_file_hash
 
-# --- Catalog signature vectors (crates/ace-swarm/src/resolve.rs test) ---
+# --- Catalog signature vectors (crates/acestream-swarm/src/resolve.rs test) ---
 # SHA1 outputs of the catalog signing algorithm over a synthetic content id;
 # they pin the algorithm, not any real stream.
 ee6c8422795ced4cd5c1fb80f10276801ab636c6  catalog signature vector
@@ -48,7 +48,7 @@ f746d294bbe937dda3df6205e340700d81334f9f  signature/checksum of synthetic catalo
 # --- Catalog registration request-signature vectors (protocol note 76) ---
 # Engine 3.2.11's own `_s` values for checktorrent/puttorrent over the synthetic
 # tests/vectors/transport/synthetic-live-512k.bin, captured offline against a mock
-# catalog. Pinned in crates/ace-swarm/src/catalog_register.rs.
+# catalog. Pinned in crates/acestream-swarm/src/catalog_register.rs.
 dedeceffc1902ac983948baa1fc8423fb0ba8c4c  engine checktorrent signature, synthetic-live-512k, nonce 7076687882475883716
 9e6723acd51b0cab316bd870799c1e81c71b609f  engine puttorrent signature, synthetic-live-512k, nonce 2458234888495302710
 
@@ -60,7 +60,7 @@ dedeceffc1902ac983948baa1fc8423fb0ba8c4c  engine checktorrent signature, synthet
 87c82ff192d0bc8f82be57a91ad4765562cbd6fb  synthetic spec transport SHA-1 peer locator (resolver spec vector)
 23c824b3a4531d0f2fe8910063fa37ab741a93b1  BEP 44 DHT target of a synthetic key: name (resolver spec vector)
 
-# --- BEP 44 published test vectors (crates/ace-swarm/src/dht/item/tests.rs) ---
+# --- BEP 44 published test vectors (crates/acestream-swarm/src/dht/item/tests.rs) ---
 # The DHT targets from BEP 44's own "Test vectors" section ("Hello World!" items);
 # no AceStream content is involved.
 4a533d47ec9c7d95b1ad75f576cffc641853b750  BEP 44 test vector: mutable item target, no salt

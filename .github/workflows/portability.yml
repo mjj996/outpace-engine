@@ -76,11 +76,11 @@ jobs:
       - name: Test Windows executable resolution
         if: contains(matrix.target, 'windows')
         shell: bash
-        run: cargo test --locked -p ace-engine --lib --target "${{ matrix.target }}" executable_resolution_tests
+        run: cargo test --locked -p engine --lib --target "${{ matrix.target }}" executable_resolution_tests
 
       - name: Build release binary
         shell: bash
-        run: cargo build --locked --release -p ace-engine --bin outpace --target "${{ matrix.target }}" $(sh tools/release/allocator-features.sh "${{ matrix.target }}")
+        run: cargo build --locked --release -p engine --bin outpace --target "${{ matrix.target }}" $(sh tools/release/allocator-features.sh "${{ matrix.target }}")
 
       - name: Check Windows runtime imports
         if: contains(matrix.target, 'windows')

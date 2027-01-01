@@ -2,7 +2,7 @@
 
 Status: **draft specification**, issue #613 (epic #610). Outpace implements the client
 side of the HTTP API (`GET /v1/resolve/{name}`, `GET /v1/info`), the record codec and the
-checks of §7.1 in its `ace-resolve` crate (#613); bundle files (§6) as a streaming
+checks of §7.1 in its `resolve` crate (#613); bundle files (§6) as a streaming
 validator, an index and a writer (#615), with `outpace descriptors export|import` and
 `file://` sources; and the server side as a relay (§8) in `outpace serve` (#614). `key:`
 names (#616) are built on the same code; the relay publishes them through `PUT` (§5.5) and
@@ -266,7 +266,7 @@ The rationale:
   every language has parsers for both. Bencode appears only inside opaque byte strings,
   and only signers and verifiers have to build or parse it.
 - **One codec in Outpace.** The workspace already has a bencode encoder and decoder
-  (`ace-wire::bencode`), ed25519 (`ed25519-dalek` in `ace-wire`), SHA-256 (`sha2`),
+  (`acestream-wire::bencode`), ed25519 (`ed25519-dalek` in `acestream-wire`), SHA-256 (`sha2`),
   base64 (`base64ct`) and JSON (`serde_json`). No new dependency is needed. The same
   JSON objects are API answers, relay cache entries and bundle lines.
 
@@ -560,7 +560,7 @@ For a **VOD** descriptor:
    equals `ceil(length / piece_length)`.
 
 This root-level `pieces`/`length` layout is the historical synthetic compatibility
-schema that Outpace's decoder accepts (`ace-wire/src/transport.rs`); it is not a
+schema that Outpace's decoder accepts (`acestream-wire/src/transport.rs`); it is not a
 verified original-engine schema. Real engine VOD keeps its geometry in an ordinary
 `info` dictionary (`info.length`, `info.pieces`, exported metainfo or the disk envelope
 in [transport file](transport-file.md)). This media type does not carry that form: a

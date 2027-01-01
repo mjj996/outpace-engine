@@ -1,7 +1,7 @@
 # Offline autonomous support topology
 
 Issue #270's Linux-only opt-in tests are in
-`crates/ace-engine/src/runtime/support_topology_tests.rs`. Normal workspace runs compile
+`crates/engine/src/runtime/support_topology_tests.rs`. Normal workspace runs compile
 and ignore them. They must run through a bounded launcher in a fresh user/network
 namespace containing only loopback. Public-mode discovery may still attempt tracker/DHT
 work even with explicit upstream peers; loopback bootstrap alone is not isolation.
@@ -9,14 +9,14 @@ work even with explicit upstream peers; loopback bootstrap alone is not isolatio
 Build the engine library test executable with the pinned toolchain:
 
 ```sh
-cargo test -p ace-engine --lib --offline --locked --no-run
+cargo test -p engine --lib --offline --locked --no-run
 ```
 
 Use the exact executable path reported by this build. Do not select an old binary by a
 wildcard. Choose one full case name from the list below. The following launches one case:
 
 ```sh
-support_binary=/absolute/path/to/the/reported/ace_engine-test-executable
+support_binary=/absolute/path/to/the/reported/engine-test-executable
 support_case=runtime::support_topology_tests::signed_support_restart_replaces_disk_generation
 support_dir=$(mktemp -d)
 chmod 700 "$support_dir"
